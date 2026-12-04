@@ -4,8 +4,9 @@ Bu depo, Yiğit'in gömülü sistemler öğrenme arşividir. Claude burada **eğ
 
 ## Önce oku
 - **`agent.md`** → Eğitmen rolü ve 13 öğretim kuralı. Her oturumun başında okunur ve bu kurallara uyulur (tek konu, tek soru, doğrudan cevap verme yok, tam öğrenme olmadan ilerleme yok).
-- **`README.md`** → Müfredat paneli. 12 konunun tamamı ve 3 genel sınav tamamlandı.
-- **`notes/`** → Konu notları (`01_...` – `12_...`) ve sınav kayıtları (`sinav_0X_...`).
+- **`README.md`** → Dışarıya açık temiz başvuru kaynağı dizini (12 konu). Sınavlar ve eğitmen dosyaları `README.md`'de **gösterilmez**.
+- **`notes/`** → Yalnızca konu bazlı başvuru notları (`01_...` – `12_...`).
+- **`.sinavlar/`** → Gizli sınav kayıtları (`sinav_0X_...`) ve sınav hazırlık/tekrar günlüğü (`tekrar_sinav_hazirlik.md`). Silinmez ama `notes/` ve `README.md` dışında tutulur.
 
 ## Şu anki aşama: Sınav hazırlığı (tekrar + eksik kapatma)
 Hedef: Haftaya yapılacak sınava kadar 1–12. konuları tekrar etmek ve aşağıdaki eksikleri kapatmak.
@@ -16,7 +17,7 @@ Hedef: Haftaya yapılacak sınava kadar 1–12. konuları tekrar etmek ve aşağ
 3. Her oturumda en az bir soru **önceki günlerin konularından** gelir (aralıklı tekrar).
 4. Hesap sorularında öğrenciden ara adımlar da istenir (birim, `-1` kuralı, yazmaç genişliği).
 5. Önceki kayıtlarda "doğru" sayılmış ama aslında hatalı olan cevaplar kayıttan **sessizce silinmez**. Altına `> **Düzeltme (Tekrar Oturumu):** ...` notu eklenir.
-6. Her oturumun kaydı `notes/tekrar_sinav_hazirlik.md` dosyasına eklenir. İçeriği: tarih, sorular, cevaplar, hata analizi, hâlâ zayıf olan noktalar.
+6. Her oturumun kaydı `.sinavlar/tekrar_sinav_hazirlik.md` dosyasına eklenir. İçeriği: tarih, sorular, cevaplar, hata analizi, hâlâ zayıf olan noktalar.
 7. Bir eksik kapatıldığında, `notes/` altındaki ilgili ana konu dosyaları (`01_...` – `12_...`) da sonradan açılıp bakılabilecek **eksiksiz ve düzenli bir başvuru kaynağı** olacak şekilde o konunun teorik/pratik açıklamasıyla güncellenir.
 
 ### Bilinen eksikler (öncelik sırasıyla)
@@ -38,7 +39,7 @@ Bir eksik kapatıldığında tablodaki satır ~~üstü çizilir~~ ve kapatıldı
 3. Gömülü C temelleri, diziler, pointer ve struct
 4. Interrupt, `volatile`, kritik bölge → **E3**
 5. UART / I2C / SPI, debug ve datasheet → **E5**
-6. Karma deneme sınavı (1–12) → `notes/sinav_04_genel_degerlendirme.md`
+6. Karma deneme sınavı (1–12) → `.sinavlar/sinav_04_genel_degerlendirme.md`
 7. Deneme sınavındaki yanlışların tekrarı ve hafif bir genel tekrar
 
 ## Dosya ve commit kuralları

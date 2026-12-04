@@ -22,7 +22,7 @@ Bu doküman; 1–12. konuların genel sınav öncesi tekrar oturumlarını, öğ
 | **6** | Pres makinesi: Kapı kapalı ($A=1$) VE Acil Stop basılı değil ($B=0$) şartını kuran lojik kapı devresi nedir? `MAKINE_REG` yazmacının 6. bitini sıfırlayan C kodu nedir? | 1) `~B` (NOT kapısı) yapıp $A$ ile AND kapısına sokmalıyız.<br>2) `MAKINE_REG &= ~(1 << 6)` | **Doğru.** Hem donanımsal lojik kapı tasarımı hem de `&= ~(1 << n)` bit sıfırlama kalıbı ilk denemede hatasız. |
 
 ### Hata Analizi ve Kazanımlar
-- **E1 (Bit Sıfırlamada `~` Kullanımı):** `x &= ~(1 << n)` ile `x &= (1 << n)` arasındaki fark hem teorik hem de LED senaryosu üzerinde tam olarak oturdu. Soru 6'da hiç ipucu almadan `MAKINE_REG &= ~(1 << 6)` doğru yazıldı. Ayrıca `notes/sinav_03_genel_degerlendirme.md` Soru 1.2 altına düzeltme notu eklendi. (**E1 Kapatıldı**)
+- **E1 (Bit Sıfırlamada `~` Kullanımı):** `x &= ~(1 << n)` ile `x &= (1 << n)` arasındaki fark hem teorik hem de LED senaryosu üzerinde tam olarak oturdu. Soru 6'da hiç ipucu almadan `MAKINE_REG &= ~(1 << 6)` doğru yazıldı. Ayrıca `.sinavlar/sinav_03_genel_degerlendirme.md` Soru 1.2 altına düzeltme notu eklendi. (**E1 Kapatıldı**)
 - **E6 (`~` ve Integer Promotion):** C'de `uint8_t` gibi `int`'ten küçük türlerin bit işlemine (`~`) girmeden önce `int` (32 bit) türüne yükseltildiği (`0x0F` $\rightarrow$ `0x0000000F` $\rightarrow$ `~` $\rightarrow$ `0xFFFFFFF0`) kavrandı. Üst 24 biti temizlemek için kullanılan iki yöntem:
   1. **Tür Dönüşümü (Cast):** `if ((uint8_t)~x == 0xF0)`
   2. **Bit Maskeleme (`& 0xFF`):** `if ((~x & 0xFF) == 0xF0)`
