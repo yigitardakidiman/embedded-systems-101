@@ -1,5 +1,7 @@
 # 1-12. Konular Büyük Final Değerlendirme Sınavı (3. Genel Sınav)
 
+> ℹ️ **Numaralandırma notu:** Bu kayıttaki konu numaraları 2026-12-13 öncesi numaralandırmaya göredir. Eski → yeni: 3 → 4, 4 → 5, 5 → 6, 6 → 7, 7 → 8, 8 → 13, 12 → 14 (1, 2, 9, 10, 11 aynı). Güncel liste: `README.md`.
+
 Bu doküman; 1'den 12'ye kadar işlenen tüm temel elektrik-elektronik, sayı sistemleri, lojik kapılar, gömülü C programlama, algoritma, donanım mimarisi, haberleşme protokolleri, pointer/struct, kesmeler, zamanlayıcılar ve debug/datasheet konularının pekiştirilmesi amacıyla gerçekleştirilen Büyük Final Sınavı'nın sorularını, öğrencinin ilk yanıtlarını, yapılan hataları, eğitmen rehberliğini ve düzeltilmiş nihai analizleri içerir.
 
 ---

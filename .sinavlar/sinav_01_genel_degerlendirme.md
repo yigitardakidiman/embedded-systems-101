@@ -1,5 +1,7 @@
 # 1-7. Konular Genel Değerlendirme Sınavı
 
+> ℹ️ **Numaralandırma notu:** Bu kayıttaki konu numaraları 2026-12-13 öncesi numaralandırmaya göredir. Eski → yeni: 3 → 4, 4 → 5, 5 → 6, 6 → 7, 7 → 8, 8 → 13, 12 → 14 (1, 2, 9, 10, 11 aynı). Güncel liste: `README.md`.
+
 Bu doküman; 1'den 7'ye kadar işlenen tüm konuların pekiştirilmesi amacıyla gerçekleştirilen kapsamlı senaryo tabanlı sınavın sorularını, öğrenci cevaplarını ve değerlendirmesini içerir.
 
 ---

@@ -1,10 +1,10 @@
-# 12. Konu: Debug (Hata Ayıklama) ve Datasheet / Register Okuma
+# 14. Konu: Debug (Hata Ayıklama) ve Datasheet / Register Okuma
 
 Bu doküman; Gömülü sistemlerde Log tabanlı debug (`printf`) ile Donanımsal Debugger (SWD/JTAG) farkını, Breakpoint ve Adımlama (Step Over/Into) mekanizmalarını, Datasheet ile Reference Manual arasındaki farkları, Pin Çoklama (Alternate Function) yapısını ve Register tablolarından adres/bit maskeleme analizini içerir.
 
 ---
 
-## 12.1 Hata Ayıklama Yöntemleri: Log/Serial (`printf`) vs. Donanımsal Debugger (SWD/JTAG)
+## 14.1 Hata Ayıklama Yöntemleri: Log/Serial (`printf`) vs. Donanımsal Debugger (SWD/JTAG)
 
 - **Log Tabanlı Debug (`printf` / Serial Monitor):**
   - UART veya USB üzerinden seri hatta metin basarak yazılımın akışını izleme yöntemidir.
@@ -35,7 +35,7 @@ Bu doküman; Gömülü sistemlerde Log tabanlı debug (`printf`) ile Donanımsal
 
 ---
 
-## 12.2 Debug Mekanizmaları: Breakpoint, Step Over, Step Into ve Watch
+## 14.2 Debug Mekanizmaları: Breakpoint, Step Over, Step Into ve Watch
 
 1. **Breakpoint (Kesme Noktası):** İlgili kod satırında işlemcinin saat darbelerini donanımsal olarak durdurur (`Halt`). İşlemci durduğunda tüm CPU register'ları (`R0-R15`), RAM bellek ve çevre birimi durumları incelenebilir.
 2. **Step Into (İçine Gir):** Bulunulan satırda bir fonksiyon çağrısı varsa (örn: `kalibre_et()`), o fonksiyonun gövdesine atlar ve içeride satır satır ilerler.
@@ -60,7 +60,7 @@ Bu doküman; Gömülü sistemlerde Log tabanlı debug (`printf`) ile Donanımsal
 
 ---
 
-## 12.3 Datasheet Anatomisi ve Pinout Okuma
+## 14.3 Datasheet Anatomisi ve Pinout Okuma
 
 - **Datasheet (Fiziksel & Elektriksel Kimlik):**
   - Çalışma voltajı sınırları ($V_{DD}$), pin başına maksimum akım ($I_{IO}$), toplam akım limiti, güç tüketimi ve sıcaklık aralıkları (**Absolute Maximum Ratings**).
@@ -90,7 +90,7 @@ Bu doküman; Gömülü sistemlerde Log tabanlı debug (`printf`) ile Donanımsal
 
 ---
 
-## 12.4 Register Tabloları Okuma ve Bit Maskeleme
+## 14.4 Register Tabloları Okuma ve Bit Maskeleme
 
 Reference Manual'deki yazmaç tablolarında 4 temel unsur yer alır:
 1. **Base Adres + Offset:** Fiziksel adres = $\text{Base} + \text{Offset}$. (Örn: `Base: 0x4001 2400`, `Offset: 0x08` $\to$ Adres: `0x4001 2408`).
@@ -124,7 +124,7 @@ Reference Manual'deki yazmaç tablolarında 4 temel unsur yer alır:
 
 ---
 
-## 12.5 Bölüm Sonu Değerlendirme Testi (Endüstriyel Gaz Kaçak Dedektörü Senaryosu)
+## 14.5 Bölüm Sonu Değerlendirme Testi (Endüstriyel Gaz Kaçak Dedektörü Senaryosu)
 
 1. **Soru ($100\text{ }\mu\text{s}$ Timer Döngüsünde `printf` Hatası ve Çözümü):**
    - **Öğrenci Yanıtı:** 1) Mesajın gönderilmesi milisaniyeler alır; $100\text{ }\mu\text{s}$'de bir kesmeye girildiği için kesmeler çakışır ve sistem kilitlenir. 2) Donanımsal debugger ve SWD arayüzü kullanılmalıdır; SWD ile kodun zamanlaması bozulmaz. *(Tam puan)*

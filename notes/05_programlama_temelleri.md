@@ -1,10 +1,10 @@
-# 4. Konu: Programlama Temelleri (Gömülü C)
+# 5. Konu: Programlama Temelleri (Gömülü C)
 
 Bu doküman; gömülü sistemlerde donanıma doğrudan temas eden C programlama temellerini, bellek yönetimini (RAM, Flash, Stack), taşma mekanizmalarını, dizileri ve soru-cevap kayıtlarını içerir.
 
 ---
 
-## 4.1 Bellek ve Sabit Genişlikli Veri Tipleri (`stdint.h`)
+## 5.1 Bellek ve Sabit Genişlikli Veri Tipleri (`stdint.h`)
 
 Farklı mimarilerde `int` boyutlarının değişmesi (8-bit MCU'da 16 bit, 32-bit MCU'da 32 bit) riskine karşı standart **`<stdint.h>`** kütüphanesi kullanılır:
 
@@ -50,7 +50,7 @@ Farklı mimarilerde `int` boyutlarının değişmesi (8-bit MCU'da 16 bit, 32-bi
 
 ---
 
-## 4.2 Değişken İsimlendirme, Bileşik Atamalar ve `const`
+## 5.2 Değişken İsimlendirme, Bileşik Atamalar ve `const`
 
 - **`const` Belirteci:** Değeri değiştirilemeyen sabitlerdir.
   - Normal değişkenler kısıtlı **RAM**'de saklanırken; `const` değişkenler **Flash (ROM / Program Belleği)** içinde saklanır. Kısıtlı RAM korunmuş olur.
@@ -75,7 +75,7 @@ Farklı mimarilerde `int` boyutlarının değişmesi (8-bit MCU'da 16 bit, 32-bi
 
 ---
 
-## 4.3 Karar Yapıları (`if-else` ve `switch-case`)
+## 5.3 Karar Yapıları (`if-else` ve `switch-case`)
 
 - `=` operatörü atamadır (değer yazar). `==` operatörü eşitlik karşılaştırmasıdır.
 - `if (buton = 1)` yazılırsa değişkene 1 atanır ve ifade her zaman TRUE (Doğru) kabul edilir!
@@ -106,7 +106,7 @@ stateDiagram-v2
 
 ---
 
-## 4.4 Döngüler ve Sonsuz Döngü (`while(1)`)
+## 5.4 Döngüler ve Sonsuz Döngü (`while(1)`)
 
 - Mikrodenetleyicilerde işletim sistemi olmadığı için program `main()` dışına çıkamaz. Çıkarsa tanımsız belleğe atlar ve çöker.
 - Bu yüzden her gömülü program bir **Sonsuz Döngü (Super-Loop / Ana Döngü)** içerir: `while(1) { ... }`.
@@ -131,7 +131,7 @@ flowchart TD
 
 ---
 
-## 4.5 Fonksiyonlar ve Yığın (Stack) Bellek Mantığı
+## 5.5 Fonksiyonlar ve Yığın (Stack) Bellek Mantığı
 
 - Bir fonksiyon çağrıldığında işlemci o anki dönüş adresini ve fonksiyonun yerel değişkenlerini RAM'deki **Stack (Yığın)** alanına kaydeder.
 - Mikrodenetleyicilerde Stack alanı çok dardır (örn: 512B - 1KB).
@@ -159,7 +159,7 @@ flowchart TD
 
 ---
 
-## 4.6 Diziler (Arrays) ve Buffer Mantığı
+## 5.6 Diziler (Arrays) ve Buffer Mantığı
 
 - Bellekte aynı türden verilerin **ardışık (yan yana)** dizildiği yapılardır.
   $$\text{RAM Alanı} = \text{Eleman Sayısı} \times \text{Tip Boyutu}$$
@@ -183,7 +183,7 @@ flowchart TD
 
 ---
 
-## 🎯 4. Bölüm Genel Değerlendirme (Sıcaklık Tamponu Senaryosu)
+## 🎯 5. Bölüm Genel Değerlendirme (Sıcaklık Tamponu Senaryosu)
 
 **Senaryo:** `uint16_t sicaklik_tamponu[5] = {24, 26, 25, 28, 27};` dizisinin ortalamasını alıp $30^\circ C$'nin üzerindeyse fanı açacak (`fan_ac()`), değilse kapatacak (`fan_kapat()`) algoritma.
 

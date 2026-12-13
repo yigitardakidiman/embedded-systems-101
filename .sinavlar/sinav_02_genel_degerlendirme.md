@@ -1,5 +1,7 @@
 # 1-11. Konular Genel Değerlendirme Sınavı (2. Genel Sınav)
 
+> ℹ️ **Numaralandırma notu:** Bu kayıttaki konu numaraları 2026-12-13 öncesi numaralandırmaya göredir. Eski → yeni: 3 → 4, 4 → 5, 5 → 6, 6 → 7, 7 → 8, 8 → 13, 12 → 14 (1, 2, 9, 10, 11 aynı). Güncel liste: `README.md`.
+
 Bu doküman; 1'den 11'e kadar işlenen tüm temel elektrik-elektronik, gömülü C programlama, donanım mimarisi, haberleşme protokolleri, kesmeler ve zamanlayıcı konularının pekiştirilmesi amacıyla gerçekleştirilen 2. kapsamlı senaryo tabanlı sınavın sorularını, öğrenci cevaplarını ve detaylı mühendislik analizini içerir.
 
 ---

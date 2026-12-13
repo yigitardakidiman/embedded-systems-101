@@ -1,6 +1,6 @@
 # 10. Konu: Interrupt (Kesme) Mekanizması
 
-Bu doküman; Polling (Sürekli Yoklama) ile Interrupt (Donanımsal Kesme) farkını, ISR (Interrupt Service Routine) yazım kurallarını, Bayrak (Flag) mimarisini, `volatile` anahtar kelimesinin derleyici optimizasyonu üzerindeki etkisini, `volatile` ile atomiklik arasındaki farkı (yarış durumu ve kritik bölge) ve gömülü sistemlerde kesme kullanım alanlarını içerir.
+Bu doküman; Polling (Sürekli Yoklama) ile Interrupt (Donanımsal Kesme) farkını, ISR (Interrupt Service Routine) yazım kurallarını, Bayrak (Flag) mimarisini, `volatile` anahtar kelimesinin derleyici optimizasyonu üzerindeki etkisini, `volatile` ile atomiklik arasındaki farkı (yarış durumu ve kritik bölge), buton debounce yöntemlerini ve gömülü sistemlerde kesme kullanım alanlarını içerir.
 
 ---
 
@@ -167,7 +167,60 @@ __set_PRIMASK(primask);              // Eski durumu geri yükle (iç içe kullan
 
 ---
 
-## 10.5 Konu Sonu Değerlendirme Testi (Otonom Fabrika Robotu - AGV Senaryosu)
+## 10.5 Buton Sıçraması (Bounce) ve Debounce
+
+Mekanik bir butona basıldığında metal kontaklar birkaç milisaniye boyunca birbirine çarpıp ayrılır. Pin tek bir temiz kenar yerine **onlarca hızlı kenar** görür. Polling ile yavaş okunduğunda bu fark edilmeyebilir. Ama **kenar kesmesi** (EXTI) her sıçramada ayrı bir kesme üretir ve tek basış birden çok basış gibi sayılır.
+
+```text
+  İdeal:      3.3V ‾‾‾‾‾‾‾‾‾|______________________       (tek düşen kenar)
+  Gerçek:     3.3V ‾‾‾‾‾‾‾‾‾|_|‾|_||‾|_|_____________     (1–10 ms boyunca sıçrama)
+                            └── her biri bir kesme! ──┘
+```
+
+Sıçrama süresi butona göre değişir; tipik olarak **1–10 ms**, kötü butonlarda 20 ms'ye kadar çıkabilir.
+
+### 1. Donanımsal Debounce
+Pine bir RC filtresi (seri direnç + GND'ye kondansatör) konarak hızlı geçişler yumuşatılır. Gerekirse bir Schmitt tetikleyici girişle birlikte kullanılır. *(Envanterde kondansatör olmadığı için lab'da yazılım yöntemleri kullanılır.)*
+
+### 2. Yazılımsal Debounce: Zaman Damgası Yöntemi (Kesme ile)
+ISR, son kabul edilen basıştan bu yana yeterli süre geçmediyse yeni kenarı yok sayar:
+```c
+#define DEBOUNCE_MS 30
+volatile uint32_t son_basis_ms = 0;
+volatile uint8_t  buton_bayrak = 0;
+
+void EXTI0_IRQHandler(void) {
+    uint32_t simdi = HAL_GetTick();
+    if ((uint32_t)(simdi - son_basis_ms) >= DEBOUNCE_MS) {   // Konu 11: taşmaya dayanıklı fark
+        son_basis_ms = simdi;
+        buton_bayrak = 1;                                     // Gerçek basış
+    }
+    // Süre dolmadıysa: sıçrama, yok say
+}
+```
+- ✅ Basit, hızlı tepki verir (ilk kenarda kabul eder).
+- ⚠️ Sıçramalar süresince ISR yine birçok kez çalışır; yalnızca sonuç süzülür.
+
+### 3. Yazılımsal Debounce: Periyodik Örnekleme Yöntemi (Timer ile)
+Buton kesmesi kullanılmaz. Bir timer kesmesi (Konu 11) her 5 ms'de bir pini okur ve son okumaları bir kaydırma yazmacında (Konu 1) biriktirir:
+```c
+// 5 ms'de bir çağrılır
+static uint8_t gecmis = 0xFF;                 // Pull-up: bırakılmışken 1
+gecmis = (gecmis << 1) | pin_oku();           // Yeni okumayı sağdan ekle
+if (gecmis == 0x00) basili = 1;               // Son 8 okuma (40 ms) hep 0 → kesin basılı
+if (gecmis == 0xFF) basili = 0;               // Son 8 okuma hep 1 → kesin bırakılmış
+```
+- ✅ Gürültüye çok dayanıklıdır, ISR fırtınası olmaz, birden çok butona kolayca genişler.
+- ⚠️ Tepki süresi pencere kadar gecikir (burada ≈ 40 ms; insan için fark edilmez).
+
+### 4. Kesmeyi Geçici Kapatma Yöntemi
+İlk kenarda ISR butonun kesmesini kapatır ve bir timer başlatır. Timer süresi dolunca (ör. 30 ms) pin okunur ve kesme yeniden açılır. Sıçramalar süresince hiç kesme oluşmaz. RTOS'ta aynı iş, ISR'den bir göreve olay gönderilip görevin bekleyip pini tekrar okumasıyla yapılır (Konu 15).
+
+> **Seçim:** Tek butonlu basit projelerde zaman damgası yeterlidir. Çok sayıda buton veya gürültülü ortam varsa periyodik örnekleme daha sağlamdır.
+
+---
+
+## 10.6 Konu Sonu Değerlendirme Testi (Otonom Fabrika Robotu - AGV Senaryosu)
 
 1. **Soru ($300\text{ ms}$ Haritalama Yapan Robotta Çarpışma Sensörü):**
    - **Öğrenci Yanıtı:** Interrupt yapmak daha iyi olur; çünkü Polling hem verimsizdir hem de haritalama işlemi bitmeden cihaz durmaz, bu da robota veya çarptığı yere zarar verir. *(Tam puan)*
@@ -182,6 +235,6 @@ __set_PRIMASK(primask);              // Eski durumu geri yükle (iç içe kullan
 
 ## 🔧 Uygulamada ([embedded-systems-lab](https://github.com/yigitardakidiman/embedded-systems-lab/blob/main/00_docs/proje_semasi_ve_132_proje_rehberi.md))
 
-- **ESP32 P2** `02_gpio_interrupt_debounce`: GPIO ISR, `IRAM_ATTR`, ISR → görev bayrak/kuyruk.
+- **ESP32 P2** `02_gpio_interrupt_debounce`: GPIO ISR, `IRAM_ATTR`, ISR → görev bayrak/kuyruk, zaman damgalı debounce (10.5).
 - **ESP32 P8** `08_hcsr04_distance_matrix_bar`: Kenar kesmesiyle Echo süresi ölçme.
 - **ESP32 P9** `09_freertos_queue_sensor_hub`: Paylaşılan veride yarış durumu, `mutex` / kritik bölge (10.4).

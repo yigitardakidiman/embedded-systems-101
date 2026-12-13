@@ -1,10 +1,10 @@
-# 6. Konu: Geliştirme Ortamları ve İşletim Sistemleri
+# 7. Konu: Geliştirme Ortamları ve İşletim Sistemleri
 
 Bu doküman; gömülü yazılım geliştirme sürecinde kullanılan metin editörleri, derleyiciler, IDE'ler ile Linux çekirdeği, dağıtımlar ve Gömülü Linux kullanım alanlarını içerir.
 
 ---
 
-## 6.1 Metin Editörü, Derleyici (Compiler) ve IDE Kavramları
+## 7.1 Metin Editörü, Derleyici (Compiler) ve IDE Kavramları
 
 Mikrodenetleyiciler sadece $0$ ve $1$'lerden oluşan **Makine Kodunu (Binary)** çalıştırır. C kodunu bu seviyeye taşımak için üç temel araç kullanılır:
 
@@ -31,7 +31,7 @@ flowchart LR
 
 ---
 
-## 6.2 Çekirdek (Kernel), Linux ve Ubuntu Arasındaki Fark
+## 7.2 Çekirdek (Kernel), Linux ve Ubuntu Arasındaki Fark
 
 - **Çekirdek (Kernel):** Donanım (CPU, RAM, depolama, çevre birimleri) ile üst seviye yazılımlar arasında köprü olan en alt seviye işletim sistemi bileşenidir.
 - **Linux:** 1991'de Linus Torvalds tarafından yazılan bir **Çekirdektir (Kernel)**.
@@ -61,7 +61,7 @@ flowchart LR
 
 ---
 
-## 6.3 Sektörde Kullanılan Popüler Gömülü IDE'ler ve Araçlar
+## 7.3 Sektörde Kullanılan Popüler Gömülü IDE'ler ve Araçlar
 
 Gömülü sistemler endüstrisinde kullanılan IDE'ler iki ana kategoriye ayrılır:
 

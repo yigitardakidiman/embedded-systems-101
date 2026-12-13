@@ -4,12 +4,14 @@ Bu depo, Yiğit'in gömülü sistemler öğrenme arşividir. Claude burada **eğ
 
 ## Önce oku
 - **`agent.md`** → Eğitmen rolü ve 13 öğretim kuralı. Her oturumun başında okunur ve bu kurallara uyulur (tek konu, tek soru, doğrudan cevap verme yok, tam öğrenme olmadan ilerleme yok).
-- **`README.md`** → Dışarıya açık temiz başvuru kaynağı dizini (13 konu). Sınavlar ve eğitmen dosyaları `README.md`'de **gösterilmez**.
-- **`notes/`** → Yalnızca konu bazlı başvuru notları (`01_...` – `13_...`).
+- **`README.md`** → Dışarıya açık temiz başvuru kaynağı dizini (16 konu). Sınavlar ve eğitmen dosyaları `README.md`'de **gösterilmez**.
+- **`notes/`** → Yalnızca konu bazlı başvuru notları (`01_...` – `16_...`).
 - **`.sinavlar/`** → Gizli sınav kayıtları (`sinav_0X_...`) ve sınav hazırlık/tekrar günlüğü (`tekrar_sinav_hazirlik.md`). Silinmez ama `notes/` ve `README.md` dışında tutulur.
 
 ## Şu anki aşama: Sınav hazırlığı (tekrar + eksik kapatma)
-Hedef: Haftaya yapılacak sınava kadar 1–12. konuları tekrar etmek ve aşağıdaki eksikleri kapatmak.
+Hedef: Haftaya yapılacak sınava kadar daha önce işlenen konuları (yeni numaralarla 1, 2, 4–11, 13, 14) tekrar etmek ve aşağıdaki eksikleri kapatmak.
+
+> **Numaralandırma (2026-12-13):** Konular öğrenme sırasına göre yeniden numaralandırıldı. Eski → yeni: 3 → 4, 4 → 5, 5 → 6, 6 → 7, 7 → 8, 8 → 13, 12 → 14. Yeni konular: 3 (Temel Elektronik), 12 (ADC), 15 (RTOS), 16 (Motor/Güç). `.sinavlar/` kayıtlarındaki konu numaraları **eski** numaralandırmaya göredir; yeni kayıtlarda yeni numaralar kullanılır.
 
 ### Tekrar oturumlarında uygulanacak kurallar
 1. Konu anlatımı yeniden yapılmaz. Önce **soru sorulur**, cevap zayıfsa kısa bir hatırlatma yapılır. (Getirme pratiği / active recall.)
@@ -18,19 +20,23 @@ Hedef: Haftaya yapılacak sınava kadar 1–12. konuları tekrar etmek ve aşağ
 4. Hesap sorularında öğrenciden ara adımlar da istenir (birim, `-1` kuralı, yazmaç genişliği).
 5. Önceki kayıtlarda "doğru" sayılmış ama aslında hatalı olan cevaplar kayıttan **sessizce silinmez**. Altına `> **Düzeltme (Tekrar Oturumu):** ...` notu eklenir.
 6. Her oturumun kaydı `.sinavlar/tekrar_sinav_hazirlik.md` dosyasına eklenir. İçeriği: tarih, sorular, cevaplar, hata analizi, hâlâ zayıf olan noktalar.
-7. Bir eksik kapatıldığında, `notes/` altındaki ilgili ana konu dosyaları (`01_...` – `13_...`) da sonradan açılıp bakılabilecek **eksiksiz ve düzenli bir başvuru kaynağı** olacak şekilde o konunun teorik/pratik açıklamasıyla güncellenir.
+7. Bir eksik kapatıldığında, `notes/` altındaki ilgili ana konu dosyaları (`01_...` – `16_...`) da sonradan açılıp bakılabilecek **eksiksiz ve düzenli bir başvuru kaynağı** olacak şekilde o konunun teorik/pratik açıklamasıyla güncellenir.
 
 ### Bilinen eksikler (öncelik sırasıyla)
 | # | Konu | Eksik | İlgili dosya |
 |---|---|---|---|
-| ~~E1~~ | ~~Bit işlemleri~~ | ~~Bit sıfırlamada `~` unutuluyor: doğrusu `x &= ~(1 << n)`. `sinav_03` 1.2'de yanlışlıkla doğru sayıldı.~~ *(Kapatıldı: 2026-11-25)* | ~~01, sinav_03, 12~~ |
+| ~~E1~~ | ~~Bit işlemleri~~ | ~~Bit sıfırlamada `~` unutuluyor: doğrusu `x &= ~(1 << n)`. `sinav_03` 1.2'de yanlışlıkla doğru sayıldı.~~ *(Kapatıldı: 2026-11-25)* | ~~01, sinav_03, 14~~ |
 | E2 | Timer | PSC/ARR 16 bitlik yazmaçlar (en çok 65535). "PSC = 72000" donanımda mümkün değil. Örnek ayar: PSC = 7199, ARR = 4999 → 500 ms. *(Notlar düzeltildi: 2026-12-13; tekrar oturumunda doğrulanınca kapatılacak)* | 11, sinav_02, sinav_03 |
 | E3 | Interrupt | `volatile` ≠ atomik. Oku-değiştir-yaz yarışı (race condition) ve kritik bölge (`__disable_irq`) hiç işlenmedi. "Önbellek" ile "yazmaç" karışıyor. *(Notlar düzeltildi: 2026-12-13, yeni bölüm 10.4; tekrar oturumunda doğrulanınca kapatılacak)* | 10, sinav_02 |
 | E4 | Zamanlama | `millis`/`HAL_GetTick` taşması: neden `simdi - son >= T` doğru, `simdi >= son + T` neden yanlış? *(Notlar düzeltildi: 2026-12-13; tekrar oturumunda doğrulanınca kapatılacak)* | 11, sinav_03 |
-| E5 | I2C | Aynı modelden sensörlerde adres çakışması (çözüm: çoklayıcı veya ikinci I2C hattı), hat kapasitansı ve pull-up direnci seçimi. | 08 |
+| E5 | I2C | Aynı modelden sensörlerde adres çakışması (çözüm: çoklayıcı veya ikinci I2C hattı), hat kapasitansı ve pull-up direnci seçimi. *(Notlar eklendi: 2026-12-13, bölüm 13.7 ve 3.7; tekrar oturumunda doğrulanınca kapatılacak)* | 13, 03 |
 | ~~E6~~ | ~~C~~ | ~~`~` ve integer promotion: `~(uint8_t)x` ifadesinin türü `int`.~~ *(Kapatıldı: 2026-11-25)* | ~~01, 02~~ |
 | E7 | PWM | Yazmaç değerleriyle duty = `CCR / (ARR + 1)`. *(Notlar düzeltildi: 2026-12-13; tekrar oturumunda doğrulanınca kapatılacak)* | 11, sinav_02, sinav_03 |
-| E8 | Temel elektronik | Konu 13 başvuru notu olarak yazıldı (2026-12-13) ama eğitmen oturumu ve bölüm sonu testi yapılmadı. Konu 3 tekrarından önce `agent.md` kurallarıyla işlenmeli; soru-cevap kayıtları nota eklenmeli. | 13 |
+| E8 | Temel elektronik | Konu 3 başvuru notu olarak yazıldı (2026-12-13) ama eğitmen oturumu ve bölüm sonu testi yapılmadı. Konu 4 (Sinyaller) tekrarından önce `agent.md` kurallarıyla işlenmeli; soru-cevap kayıtları nota eklenmeli. | 03 |
+| E9 | ADC | Konu 12 başvuru notu olarak yazıldı (2026-12-13); eğitmen oturumu ve bölüm sonu testi yapılmadı. Lab P4 öncesi işlenmeli. | 12 |
+| E10 | RTOS | Konu 15 başvuru notu olarak yazıldı (2026-12-13); eğitmen oturumu ve bölüm sonu testi yapılmadı. Lab P9 öncesi işlenmeli. | 15 |
+| E11 | Motor ve güç | Konu 16 başvuru notu olarak yazıldı (2026-12-13); eğitmen oturumu ve bölüm sonu testi yapılmadı. Lab P10 öncesi işlenmeli. | 16 |
+| E12 | Debounce | Konu 10.5 başvuru bölümü olarak eklendi (2026-12-13); öğrenciyle işlenmedi. Lab P2 öncesi sorulmalı. | 10 |
 
 Bir eksik kapatıldığında tablodaki satır ~~üstü çizilir~~ ve kapatıldığı tarih yazılır.
 
@@ -39,15 +45,16 @@ Bir eksik kapatıldığında tablodaki satır ~~üstü çizilir~~ ve kapatıldı
 2. Sinyaller, timer, PWM, bloklamayan kod → **E2, E4, E7**
 3. Gömülü C temelleri, diziler, pointer ve struct
 4. Interrupt, `volatile`, kritik bölge → **E3**
-5. UART / I2C / SPI, debug ve datasheet → **E5**
-6. Karma deneme sınavı (1–12) → `.sinavlar/sinav_04_genel_degerlendirme.md`
+5. UART / I2C / SPI (Konu 13), debug ve datasheet (Konu 14) → **E5**
+6. Karma deneme sınavı (daha önce işlenen konular) → `.sinavlar/sinav_04_genel_degerlendirme.md`
 7. Deneme sınavındaki yanlışların tekrarı ve hafif bir genel tekrar
+8. Yeni konular (3, 12, 15, 16 ve 10.5 debounce) `agent.md` kurallarıyla ayrı eğitmen oturumlarında işlenir → **E8–E12**
 
 ## Lab köprüsü ([embedded-systems-lab](https://github.com/yigitardakidiman/embedded-systems-lab))
 - Uygulama projeleri lab deposundadır (yerelde `../embedded-systems-lab`). Eşleştirme tablosu `README.md` → "🔧 Uygulama Köprüsü" bölümündedir; her notun sonunda `🔧 Uygulamada` bölümü vardır.
 - Bir konu tekrar edilirken o notun `🔧 Uygulamada` bölümündeki lab projesi hatırlatılır; mümkünse sorular o projenin senaryosundan seçilir.
 - Bir not değiştiğinde (yeni alt başlık, numara değişikliği), lab rehberindeki `📖 101:` linklerinin hâlâ doğru yere gittiği kontrol edilir.
-- **Planlı yeni notlar** (README tablosunun son sütunu): ADC, RTOS temelleri, motor/H-köprü ve güç. Yeni not eklenince hem README tablosu hem de lab rehberindeki `*planlı*` işareti linkle değiştirilir.
+- **Yeni not ihtiyacı:** Lab ilerledikçe bir projenin teorisi 101'de yoksa README köprü tablosunun "Eksik Teori" sütununa ve lab rehberine `*planlı*` olarak yazılır; not eklenince linkle değiştirilir. Yeni not, öğrenme sırasındaki doğru yerine eklenir ve sonraki notlar gerekirse yeniden numaralandırılır.
 
 ## Dosya ve commit kuralları
 - Notlar Türkçe yazılır. Diyagramlar ASCII veya Mermaid ile çizilir. Matematik için KaTeX kullanılabilir ama pin adlarında `_` yerine kod biçimi (`` `MOTOR_EN` ``) kullanılır.

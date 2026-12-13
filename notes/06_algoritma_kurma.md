@@ -1,10 +1,10 @@
-# 5. Konu: Algoritma Kurma
+# 6. Konu: Algoritma Kurma
 
 Bu doküman; gömülü sistemlerde doğrudan kodlamaya geçmeden önce problemin analiz edilmesi, Girdi-Süreç-Çıktı (IPO) modelinin kurulması, akış diyagramları ve durum değişkeni (state/flag) mantığıyla sözde kod oluşturma adımlarını içerir.
 
 ---
 
-## 5.1 Problemi Analiz Etme ve Girdi - Süreç - Çıktı (IPO) Modeli
+## 6.1 Problemi Analiz Etme ve Girdi - Süreç - Çıktı (IPO) Modeli
 
 Gömülü sistemler fiziksel dünya ile etkileşime giren sistemlerdir. Kod yazmaya başlamadan önce sistem IPO modeliyle ayrıştırılır:
 
@@ -43,7 +43,7 @@ flowchart LR
 
 ---
 
-## 5.2 Akış Diyagramları (Flowcharts) ve Temel Şekiller
+## 6.2 Akış Diyagramları (Flowcharts) ve Temel Şekiller
 
 Mantıksal akışı görselleştirmek için kullanılan uluslararası semboller:
 
@@ -80,7 +80,7 @@ flowchart TD
 
 ---
 
-## 5.3 Sözde Kod (Pseudocode) ve Durum (State / Flag) Mantığı
+## 6.3 Sözde Kod (Pseudocode) ve Durum (State / Flag) Mantığı
 
 Mikrodenetleyiciler çok hızlıdır (saniyede milyonlarca döngü). Tek bir butona basıldığında bir basışta LED'i yakan, ikinci basışta söndüren (Push-button Toggle) bir sistemde doğrudan `if (buton == 1)` yazılırsa parmak butondayken LED saniyede binlerce kez yanıp söner.
 

@@ -1,10 +1,10 @@
-# 3. Konu: Elektriksel Sinyaller
+# 4. Konu: Elektriksel Sinyaller
 
 Bu doküman; dijital ve analog sinyaller, lojik eşikler, boşta kalan (floating) pinler, kenar algılama, zamanlama, PWM ve step motor kontrol sinyallerini ve ilgili soru-cevap kayıtlarını içerir.
 
 ---
 
-## 3.1 HIGH / LOW Mantığı, Gerilim Seviyeleri ve Belirsiz Bölge
+## 4.1 HIGH / LOW Mantığı, Gerilim Seviyeleri ve Belirsiz Bölge
 
 - Bir mikrodenetleyici pinindeki $1$ ve $0$, fiziksel gerilim aralıklarıdır.
 - **3.3V Sistemlerde Eşikler:**
@@ -33,7 +33,7 @@ Bu doküman; dijital ve analog sinyaller, lojik eşikler, boşta kalan (floating
 
 ---
 
-## 3.2 Sinyal Geçişleri (Yükselen Kenar ve Düşen Kenar)
+## 4.2 Sinyal Geçişleri (Yükselen Kenar ve Düşen Kenar)
 
 - **Seviye (Level):** Sinyalin sabit kaldığı durumdur (HIGH veya LOW).
 - **Yükselen Kenar (Rising Edge):** Sinyalin $0 \rightarrow 1$ (LOW'dan HIGH'a) geçtiği anlık andır.
@@ -57,7 +57,7 @@ Bu doküman; dijital ve analog sinyaller, lojik eşikler, boşta kalan (floating
 
 ---
 
-## 3.3 Periyodik Sinyaller (Kare Dalga, Sinüs, Periyot ve Frekans)
+## 4.3 Periyodik Sinyaller (Kare Dalga, Sinüs, Periyot ve Frekans)
 
 - **Periyot ($T$):** Sinyalin bir tam çevrimini tamamlama süresidir (saniye veya ms).
 - **Frekans ($f$):** 1 saniyedeki çevrim sayısıdır (Hertz - Hz).
@@ -81,7 +81,7 @@ Bu doküman; dijital ve analog sinyaller, lojik eşikler, boşta kalan (floating
 
 ---
 
-## 3.4 PWM (Pulse Width Modulation - Darbe Genişlik Modülasyonu)
+## 4.4 PWM (Pulse Width Modulation - Darbe Genişlik Modülasyonu)
 
 - Dijital bir pinden ortalama analog gerilim üretmek için kullanılır (LED parlaklığı, DC motor hız kontrolü).
 - **Duty Cycle (Görev Çevrimi):**
@@ -111,7 +111,7 @@ Bu doküman; dijital ve analog sinyaller, lojik eşikler, boşta kalan (floating
 
 ---
 
-## 3.5 STEP ve DIRECTION Sinyalleri (Step Motor Kontrolü)
+## 4.5 STEP ve DIRECTION Sinyalleri (Step Motor Kontrolü)
 
 - Step motor sürücülerine (A4988, TMC2209 vb.) iki temel sinyal gönderilir:
   - **DIR:** Yön sinyalidir (HIGH = Saat yönü, LOW = Ters yön).
@@ -137,7 +137,7 @@ Bu doküman; dijital ve analog sinyaller, lojik eşikler, boşta kalan (floating
 
 ---
 
-## 🎯 3. Bölüm Genel Değerlendirme (Konveyör ve Fan Senaryosu)
+## 🎯 4. Bölüm Genel Değerlendirme (Konveyör ve Fan Senaryosu)
 
 **Senaryo:** $3.3\text{V}$ MCU ile çalışan konveyör bandı, soğutma fanı ve limit anahtarı sistemi.
 

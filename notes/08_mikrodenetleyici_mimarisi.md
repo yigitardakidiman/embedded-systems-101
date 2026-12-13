@@ -1,10 +1,10 @@
-# 7. Konu: Mikrodenetleyici Mimarisi
+# 8. Konu: Mikrodenetleyici Mimarisi
 
 Bu doküman; MPU vs MCU farkı, CPU, RAM ve Flash bellek mimarisi, GPIO modları (Push-Pull, Open-Drain, AF), Register (Memory-Mapped I/O) mantığı ve Firmware kavramını içerir.
 
 ---
 
-## 7.1 MCU vs MPU Farkı ve Temel Bloklar
+## 8.1 MCU vs MPU Farkı ve Temel Bloklar
 
 - **MPU (Microprocessor Unit - Mikroişlemci):** Sadece işlem çekirdeğidir (CPU). Harici RAM, harici Flash ve harici çevre birimleri olmadan tek başına çalışamaz (Bilgisayardaki Intel/AMD işlemciler).
 - **MCU (Microcontroller Unit - Mikrodenetleyici):** Tek bir silikon çip içine CPU, RAM, Flash ve çevre birimlerinin (Timer, ADC, GPIO, UART) entegre edildiği tek çipli bilgisayardır (STM32, ESP32, AVR).
@@ -48,7 +48,7 @@ flowchart LR
 
 ---
 
-## 7.2 GPIO (General Purpose Input/Output) ve Modları
+## 8.2 GPIO (General Purpose Input/Output) ve Modları
 
 - **Giriş Modları:**
   - *Floating:* Boşta kalan, parazite açık mod.
@@ -87,7 +87,7 @@ flowchart LR
 
 ---
 
-## 7.3 Yazmaçlar (Registers / Memory-Mapped I/O) ve Firmware
+## 8.3 Yazmaçlar (Registers / Memory-Mapped I/O) ve Firmware
 
 - **Memory-Mapped I/O (Bellek Eşlemeli Giriş/Çıkış):** Mikrodenetleyicilerde donanımlar belirli bellek adreslerine bağlanmıştır. Bu adreslere bit yazmak veya okumak, doğrudan fiziksel dünyayı etkiler.
   - Örneğin `GPIOA->ODR |= (1 << 5);` satırı Port A'nın 5. pinini (PA5) fiziksel olarak $0\text{V}$'tan $3.3\text{V}$'a çıkarır ve bağlı olan LED yanar.

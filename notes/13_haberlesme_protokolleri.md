@@ -1,10 +1,10 @@
-# 8. Konu: Haberleşme Protokolleri (UART, I2C, SPI)
+# 13. Konu: Haberleşme Protokolleri (UART, I2C, SPI)
 
-Bu doküman; seri ve paralel haberleşme temellerini, senkron/asenkron iletişim farklarını, dupleks modlarını ve gömülü sistemlerin üç temel haberleşme protokolü olan **UART**, **I2C** ve **SPI** protokollerinin donanım mimarilerini, paket anatomilerini ve karşılaştırmalı seçim kriterlerini içerir.
+Bu doküman; seri ve paralel haberleşme temellerini, senkron/asenkron iletişim farklarını, dupleks modlarını ve gömülü sistemlerin üç temel haberleşme protokolü olan **UART**, **I2C** ve **SPI** protokollerinin donanım mimarilerini, paket anatomilerini, karşılaştırmalı seçim kriterlerini ve I2C hat tasarımını (adres çakışması, pull-up, hat kapasitansı) içerir.
 
 ---
 
-## 8.1 Temel Haberleşme Kavramları
+## 13.1 Temel Haberleşme Kavramları
 
 1. **Seri vs. Paralel Haberleşme:**
    - **Paralel:** Bir baytlık ($8\text{ bit}$) verinin $8$ ayrı hat üzerinden aynı anda gönderilmesidir. Çok fazla pin işgal eder; mesafe arttıkça hatlar arası parazit (crosstalk) ve zamanlama kayması (clock skew) nedeniyle veri bozulur.
@@ -40,7 +40,7 @@ Bu doküman; seri ve paralel haberleşme temellerini, senkron/asenkron iletişim
 
 ---
 
-## 8.2 UART (Universal Asynchronous Receiver-Transmitter)
+## 13.2 UART (Universal Asynchronous Receiver-Transmitter)
 
 - **Donanımsal Bağlantı:** Asenkron ve Full-Duplex çalışır. Verici pin (**TX - Output**) karşı tarafın alıcı pinine (**RX - Input**) çapraz bağlanır ($TX \rightarrow RX$, $RX \leftarrow TX$). Sinyallerin aynı referansa göre ölçülebilmesi için **ortak GND** bağlantısı zorunludur.
 - **Paket Anatomisi (Frame):**
@@ -82,7 +82,7 @@ Bu doküman; seri ve paralel haberleşme temellerini, senkron/asenkron iletişim
 
 ---
 
-## 8.3 I2C (Inter-Integrated Circuit): Donanım Mimarisi
+## 13.3 I2C (Inter-Integrated Circuit): Donanım Mimarisi
 
 - **Yapı:** Sadece **2 tel (SDA ve SCL)** üzerinden onlarca cihazın haberleşmesini sağlayan **senkron** ve **Half-Duplex** veri yolu protokolüdür.
   - **SCL (Serial Clock):** Master tarafından üretilen saat hattı.
@@ -114,7 +114,7 @@ Bu doküman; seri ve paralel haberleşme temellerini, senkron/asenkron iletişim
 
 ---
 
-## 8.4 I2C Paket Anatomisi: START/STOP, Adresleme ve ACK/NACK
+## 13.4 I2C Paket Anatomisi: START/STOP, Adresleme ve ACK/NACK
 
 - **START Koşulu:** SCL **HIGH** iken SDA'nın **HIGH $\rightarrow$ LOW** çekilmesi.
 - **STOP Koşulu:** SCL **HIGH** iken SDA'nın **LOW $\rightarrow$ HIGH** bırakılması.
@@ -147,7 +147,7 @@ Bu doküman; seri ve paralel haberleşme temellerini, senkron/asenkron iletişim
 
 ---
 
-## 8.5 SPI (Serial Peripheral Interface) Protokolü
+## 13.5 SPI (Serial Peripheral Interface) Protokolü
 
 - **Yapı:** Yüksek hız ($10-80\text{ MHz}$) gerektiren birimler (SD kart, renkli TFT ekran, Flash bellek) için kullanılan **senkron**, **Full-Duplex** ve **Push-Pull** çalışan protokoldür.
 - **Donanım Hatları ($3 + N$ Pin Mimari):**
@@ -182,7 +182,7 @@ Bu doküman; seri ve paralel haberleşme temellerini, senkron/asenkron iletişim
 
 ---
 
-## 8.6 Protokollerin Karşılaştırılması ve Seçim Kriterleri
+## 13.6 Protokollerin Karşılaştırılması ve Seçim Kriterleri
 
 | Özellik | UART | I2C | SPI |
 |:---|:---:|:---:|:---:|
@@ -209,7 +209,46 @@ flowchart TD
 
 ---
 
-## 8.7 Konu Sonu Değerlendirme Testi (Drone Uçuş Kontrol Kartı Senaryosu)
+## 13.7 I2C Hat Tasarımı: Adres Çakışması, Pull-up ve Hat Kapasitansı
+
+### 1. Adres Çakışması
+Aynı I2C hattındaki her cihazın **7-bit adresi benzersiz** olmalıdır. İki cihaz aynı adrese sahipse ikisi birden cevap verir, ACK ve veri bitleri birbirine karışır ve okunan değerler bozulur.
+
+Birçok sensörde adresin son bitini belirleyen bir **adres seçme pini** bulunur:
+
+| Modül (envanter) | Varsayılan adres | Alternatif | Nasıl değişir? |
+| :--- | :--- | :--- | :--- |
+| 0.91" OLED (SSD1306) | `0x3C` | `0x3D` | Kart üzerindeki direnç/köprü |
+| GY-BMP280 | `0x76` | `0x77` | `SDO` pini GND → `0x76`, VCC → `0x77` |
+| BMP180 | `0x77` | — | Sabit, değiştirilemez |
+| MPU6050 | `0x68` | `0x69` | `AD0` pini GND → `0x68`, VCC → `0x69` |
+| MLX90614 | `0x5A` | Ayarlanabilir | Sensörün EEPROM'una yeni adres yazılarak |
+| AltIMU-10 v5 (LSM6DS33 / LIS3MDL / LPS25H) | `0x6B` / `0x1E` / `0x5D` | `0x6A` / `0x1C` / `0x5C` | Kart üzerindeki `SA0` pini |
+
+> ⚠️ **Envanterdeki gerçek tuzak:** BMP280'in `SDO` pini VCC'ye bağlıysa adresi `0x77` olur ve **BMP180 ile çakışır**. İkisi aynı hatta kullanılacaksa BMP280'in `SDO` pini GND'ye bağlanmalıdır (`0x76`).
+
+**Aynı modelden birden fazla sensör gerekiyorsa:**
+1. **Adres pini:** İki tane için yeterli (ör. iki MPU6050: `0x68` ve `0x69`).
+2. **İkinci I2C hattı:** ESP32, STM32 ve RP2350 gibi çiplerde birden fazla donanım I2C birimi vardır. Sensörlerin yarısı ikinci hatta bağlanır.
+3. **I2C çoklayıcı (multiplexer, ör. TCA9548A):** Tek hattı 8 ayrı alt hatta böler; yazılım hangi alt hattın açık olacağını seçer. *(Envanterde yok.)*
+4. **Adres pinini seçme sinyali olarak kullanmak:** Tüm sensörlerin `AD0` pini HIGH tutulur, okunacak olanınki LOW yapılır ve yalnızca o sensör `0x68`'de cevap verir. Ek bir GPIO gerektirir.
+
+> 💡 **İlk adım her zaman tarama:** Hatta hangi adreslerin ACK verdiğini listeleyen bir **I2C tarayıcı** (ESP32 P5) çalıştırmak, kablo hatası, yanlış adres ve çakışma sorunlarının çoğunu ilk dakikada gösterir.
+
+### 2. Pull-up Dirençleri ve Paralel Bağlanma
+- Pull-up değer seçimi ve yükselme süresi hesabı Konu 3.7'de anlatıldı (3.3V'ta tipik 2.2k–4.7k).
+- **Hazır modül tuzağı:** Çoğu sensör modülünün üzerinde zaten pull-up dirençleri vardır. Hatta birden fazla modül bağlanınca bu dirençler **paralel** hale gelir ve toplam değer düşer:
+  - Üç modülün her birinde `4.7kΩ` → toplam ≈ `1.57kΩ`. Bu hâlâ çalışır, ama alt sınıra (≈ `1kΩ`, Konu 3.7) yaklaşır.
+  - Daha fazla modül eklenirse cihazlar hattı LOW'a çekemez hale gelir. Bu durumda bazı modüllerdeki pull-up dirençleri sökülür veya köprüleri kesilir.
+
+### 3. Hat Kapasitansı ve Kablo Uzunluğu
+- I2C standardı hattın toplam kapasitansını **en çok 400 pF** ile sınırlar. Her cihaz birkaç–10 pF, kablolar ise uzunluğa göre metre başına onlarca pF ekler.
+- Kapasitans arttıkça kenarlar yavaşlar (RC). Belirti: Kısa kabloda çalışan sistem, uzun kabloyla veya yeni bir sensör eklenince rastgele NACK veya bozuk veri vermeye başlar.
+- **Çözümler:** Kabloları kısa tutmak, hızı düşürmek (400 kHz → 100 kHz), pull-up değerini küçültmek (alt sınırı aşmadan). Daha uzun mesafeler için I2C yerine başka bir protokol (UART/RS-485, CAN) tercih edilir.
+
+---
+
+## 13.8 Konu Sonu Değerlendirme Testi (Drone Uçuş Kontrol Kartı Senaryosu)
 
 1. **Soru (GPS Modülü - Saat Hattı Yok, Tek Yönlü Veri Akışı):**
    - **İlk Yanıt:** Clock yoksa UART'tır (Asenkron), Full-Duplex'tir.
@@ -231,5 +270,5 @@ flowchart TD
 ## 🔧 Uygulamada ([embedded-systems-lab](https://github.com/yigitardakidiman/embedded-systems-lab/blob/main/00_docs/proje_semasi_ve_132_proje_rehberi.md))
 
 - **ESP32 P4** `04_uart_console_adc_meter`: UART komut konsolu.
-- **ESP32 P5** `05_i2c_scan_bmp280_oled`: I2C adres tarama, aynı hatta iki cihaz, ACK/NACK, pull-up.
+- **ESP32 P5** `05_i2c_scan_bmp280_oled`: I2C adres tarama, aynı hatta iki cihaz (BMP280 `SDO` → `0x76`), ACK/NACK, paralel pull-up (13.7).
 - **ESP32 P6** `06_spi_max7219_dot_matrix`: SPI master, CS kontrolü.
