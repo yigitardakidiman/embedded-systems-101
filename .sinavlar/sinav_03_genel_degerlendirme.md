@@ -70,6 +70,7 @@ flowchart TD
   2. `99` *(Hata: Virgül ve yüzde çarpanı eksik)*
   3. `300 yazılmalı` *(Doğru)*
   4. `84 000` *(Doğru)*
+     > **Düzeltme (2026-12-13):** 3. ve 4. cevaplar yanlışlıkla doğru sayıldı. (3) Duty = `CCR / (ARR + 1)`; `ARR = 1000` iken `CCR = 300` ≈ %29.97, tam %30 için `ARR = 999` (E7). (4) `PSC` 16 bittir (en fazla `65535`); 84 MHz'i tek adımda $84\,000$'e bölmek mümkün değildir. Bölme PSC ve ARR arasında paylaştırılır, örn. `PSC = 8399` (10 kHz) ve `ARR = 9` → 1 ms (E2).
 - **Hata Analizi ve Rehberlik:**
   - $3.3 \times 30 = 99$ çarpımı yapılmış ancak formüldeki $\frac{\text{Duty}}{100}$ (yani $0.30$) çarpanı unutulmuştur.
 - **Düzeltilmiş Yanıt ve Kazanım:**
@@ -149,6 +150,7 @@ flowchart TD
   4. `Delay esnasında beklemek dışında bir işlem yapılmaz bu da kritik anlarda soruna yol açabilir, if'te ise bir bayrak kontrolü ile işlem başlatılabilir.` *(Mantık doğru, formül eksik)*
 - **Hata Analizi ve Rehberlik:**
   - Bloklamayan kod mimarisinde zaman farkı kontrolünün `su_anki_zaman - son_zaman >= 500` formülü ve her tetiklenmede `son_zaman = su_anki_zaman;` güncellemesi gerektiği kod düzeyinde pekiştirildi. *(Tam puan)*
+  > **Düzeltme (2026-12-13):** Karşılaştırmanın neden `simdi >= son + 500` değil de fark üzerinden yapıldığı (sayaç taşması, `uint32_t` modüler aritmetiği) sınavda sorulmadı. Ayrıntı: `notes/11_timer_ve_zamanlama.md` 11.1 (E4).
 
 ---
 

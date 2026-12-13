@@ -126,6 +126,7 @@ flowchart LR
   1. Acil stop için **Interrupt**, yavaş sıcaklık gösterimi için **Polling**. *(Tam puan)*
   2. ISR içinde asla bekleme (`delay`) yapılmaz ve uzun işlem konmaz; sistem kilitlenir. Çözüm: ISR'da acil donanım müdahalesi yapılıp bayrak (**`flag = 1;`**) kaldırılır, uzun işler `main`'e devredilir. *(Tam puan)*
   3. Derleyici değişkeni CPU Register'ına (önbelleğe) alıp RAM'e bakmayı bırakır. ISR değişkeni RAM'de değiştirse bile `main` bunu göremez. `volatile` ile önbellekleme kapatılır. *(Tam puan)*
+     > **Düzeltme (2026-12-13):** Derleyici değişkeni "önbelleğe" değil **CPU yazmacına** alır; `volatile` donanım önbelleğini kapatmaz, derleyiciyi her erişimde belleğe gitmeye zorlar. `volatile` işlemi atomik de yapmaz. Ayrıntı: `notes/10_interrupt_kesme.md` 10.3–10.4 (E3).
 - **Değerlendirme:** Tam puan.
 
 ---
@@ -138,7 +139,9 @@ flowchart LR
 - **Öğrenci Yanıtı ve Analiz:**
   1. Bloklamayan mimaride CPU kilitlenmez, diğer işler aksamaz. Periyot güncellemesi: `son_kontrol_zamani = su_anki_zaman;`. *(Tam puan)*
   2. Frekans $1000\text{ Hz}$ ($1\text{ ms}$), $500\text{ ms}$ taşma için **`ARR = 500`**. *(Tam puan)*
+     > **Düzeltme (2026-12-13):** `PSC` 16 bitlik olduğu için en fazla `65535` olabilir; $72\,000$'e tek adımda bölünemez. Ayrıca 500 sayım için `ARR = 499` yazılır (donanım `ARR + 1` sayar). Geçerli ayar: `PSC = 7199`, `ARR = 4999` → 500 ms (E2).
   3. $\%30$ için **`CCR = 300`**. Donanımsal Timer CPU'dan bağımsız çalıştığı için CPU pini açıp kapatmakla meşgul olmaz, tamamen serbesttir. *(Tam puan)*
+     > **Düzeltme (2026-12-13):** Duty = `CCR / (ARR + 1)`. `ARR = 1000` iken `CCR = 300` → $300/1001 \approx \%29.97$. Tam %30 için `ARR = 999` ve `CCR = 300` (E7).
 - **Değerlendirme:** Tam puan.
 
 ---

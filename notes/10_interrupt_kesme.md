@@ -1,6 +1,6 @@
 # 10. Konu: Interrupt (Kesme) Mekanizması
 
-Bu doküman; Polling (Sürekli Yoklama) ile Interrupt (Donanımsal Kesme) farkını, ISR (Interrupt Service Routine) yazım kurallarını, Bayrak (Flag) mimarisini, `volatile` anahtar kelimesinin derleyici optimizasyonu üzerindeki etkisini ve gömülü sistemlerde kesme kullanım alanlarını içerir.
+Bu doküman; Polling (Sürekli Yoklama) ile Interrupt (Donanımsal Kesme) farkını, ISR (Interrupt Service Routine) yazım kurallarını, Bayrak (Flag) mimarisini, `volatile` anahtar kelimesinin derleyici optimizasyonu üzerindeki etkisini, `volatile` ile atomiklik arasındaki farkı (yarış durumu ve kritik bölge) ve gömülü sistemlerde kesme kullanım alanlarını içerir.
 
 ---
 
@@ -79,12 +79,16 @@ flowchart LR
 
 ## 10.3 `volatile` Anahtar Kelimesi ve Kesme Kullanım Alanları
 
-- **Derleyici Optimizasyonu Tuzağı:** Hem ISR içinde değiştirilen hem de `main` içinde okunan bir global değişkenin başına `volatile` yazılmazsa; C derleyicisi `main` döngüsü içinde bu değişkenin değişmediğini varsayarak onu işlemci önbelleğine (CPU Register) alır ve bir daha RAM'e bakmaz. Sonuçta ISR değişkeni RAM'de değiştirse bile `main` bunu asla göremez.
+- **Derleyici Optimizasyonu Tuzağı:** Hem ISR'de değiştirilen hem de `main`'de okunan bir global değişkenin başına `volatile` yazılmazsa, derleyici döngü içinde değişkeni kimsenin değiştirmediğini varsayar. Değeri bir kez **CPU yazmacına (register)** yükler ve sonraki her `if` kontrolünde RAM yerine bu yazmaçtaki kopyaya bakar. Hatta kontrolü tamamen silebilir. ISR RAM'deki değeri değiştirse bile `main` bunu göremez.
 - **`volatile` Çözümü:**
   ```c
   volatile uint8_t veri_geldi_mi = 0;
   ```
-  Derleyiciye: *"Bu değişken senin haberin olmadan donanım veya ISR tarafından her an değiştirilebilir; bunu önbelleğe alma, her seferinde doğrudan gerçek RAM adresinden oku!"* emrini verir.
+  Derleyiciye şunu söyler: *"Bu değişken senin bilmediğin bir yerden (ISR veya donanım) değişebilir; koddaki her okuma ve yazmayı gerçekten bellekten yap, yazmaçta tutup tekrar kullanma, silme."*
+
+> ⚠️ **Terim Düzeltmesi: Yazmaç ≠ Önbellek.** Buradaki sorun **derleyicinin** değeri CPU yazmacında tutmasıdır. **Önbellek (cache)** ise donanımın RAM ile CPU arasına koyduğu ayrı bir bellektir. Cortex-M0/M3/M4 gibi çoğu mikrodenetleyicide veri önbelleği yoktur. Cortex-M7'de (örn. STM32H7) vardır ve DMA ile birlikte ayrı bir tutarlılık sorunu yaratır. **`volatile` donanım önbelleğini kapatmaz**; yalnızca derleyicinin ürettiği kodu etkiler.
+
+> ⚠️ **`volatile` Neyi YAPMAZ:** İşlemi **atomik** (bölünmez) yapmaz ve kesmeleri engellemez. Bunun sonuçları bir sonraki bölümde (10.4).
 
 ```text
   volatile YOKSA (Optimizasyon Tuzağı):
@@ -104,9 +108,66 @@ flowchart LR
 > **Öğrenci Cevabı:** Değişkenin başına `volatile` ekleyip derleyiciye *"bu değişkeni önbelleğe alma çünkü senin haberin olmadan değişebilir"* dememiz gerekir.  
 > **Değerlendirme:** Kusursuz.
 
+> **Düzeltme (2026-12-13):** Çözüm (`volatile`) doğru, ancak kullanılan terim hatalı. Derleyici değişkeni **önbelleğe** değil **CPU yazmacına** alır. Önbellek ayrı bir donanımdır ve `volatile` onu etkilemez (bkz. yukarıdaki terim düzeltmesi).
+
 ---
 
-## 10.4 Konu Sonu Değerlendirme Testi (Otonom Fabrika Robotu - AGV Senaryosu)
+## 10.4 `volatile` ≠ Atomik: Yarış Durumu (Race Condition) ve Kritik Bölge
+
+`volatile` her erişimin bellekten yapılmasını garanti eder, ama bir işlemin **kesintisiz** yapılmasını garanti etmez. C'deki tek bir satır, işlemcide birden fazla komut olabilir ve kesme bu komutların **arasına** girebilir.
+
+### 1. Oku-Değiştir-Yaz (Read-Modify-Write) Yarışı
+```c
+volatile uint32_t olay_sayaci = 0;
+
+void EXTI0_IRQHandler(void) { olay_sayaci++; }   // ISR: sayacı artırır
+
+int main(void) {
+    while (1) {
+        olay_sayaci--;   // main: bir olayı işledi, sayacı azaltır
+    }
+}
+```
+`olay_sayaci--` işlemci seviyesinde üç adımdır: **LDR** (RAM'den yazmaca oku) → **SUB** (yazmaçta azalt) → **STR** (RAM'e geri yaz).
+
+```text
+  Başlangıç: olay_sayaci = 5
+  main : LDR r0 <- 5
+                          --- KESME! ISR: 5 okur, 6 yazar ---
+  main : SUB r0 = 4        (main hâlâ eski 5'ten hesaplıyor!)
+  main : STR 4 -> RAM      Sonuç: 4   (Doğrusu 5 olmalıydı: +1 -1)
+         => ISR'nin yaptığı artış KAYBOLDU (lost update)
+```
+
+### 2. Yırtık Okuma (Torn Read): Değişken İşlemcinin Kelime Boyundan Büyükse
+- 8-bit AVR'de `uint16_t`, 32-bit Cortex-M'de `uint64_t` bir değişken **iki ayrı komutla** okunur. Kesme iki okuma arasına girerse alt yarım eski, üst yarım yeni değerden gelir. Ortaya hiç var olmamış bir sayı çıkar.
+- Örnek (AVR, `volatile uint16_t ms`): Değer `0x00FF`'ten `0x0100`'e geçerken alt bayt `0xFF` okunur, kesme gelir, sonra üst bayt `0x01` okunur. Sonuç `0x01FF` olur: **256 ms ileri sıçrama**.
+
+### 3. Çözüm: Kritik Bölge (Critical Section)
+Paylaşılan değişkene dokunan kısa kod parçası çalışırken kesmeler geçici olarak kapatılır:
+```c
+uint32_t primask = __get_PRIMASK();  // Kesmeler zaten kapalı mıydı? Durumu sakla
+__disable_irq();                     // Kritik bölge başı: kesmeler kapalı
+olay_sayaci--;                       // Artık LDR-SUB-STR bölünemez
+__set_PRIMASK(primask);              // Eski durumu geri yükle (iç içe kullanımda güvenli)
+```
+- **Kısa tut:** Kesmeler kapalıyken gelen olaylar bekler. Uzun kritik bölge, kesme gecikmesini (latency) artırır.
+- **Doğrudan `__enable_irq()` yerine eski durumu geri yükle:** Kod zaten kesmelerin kapalı olduğu bir yerden çağrıldıysa yanlışlıkla açmamış olursun.
+- AVR karşılığı: `ATOMIC_BLOCK(ATOMIC_RESTORESTATE) { ... }` (`<util/atomic.h>`). ESP32 / FreeRTOS karşılığı: `portENTER_CRITICAL()` / `taskENTER_CRITICAL()`.
+
+### 4. Ne Zaman Kritik Bölge GEREKMEZ?
+- Değişkeni yalnızca **bir taraf yazıyor, diğeri yalnızca okuyorsa** ve değişken işlemcinin tek komutta okuyup yazabildiği boyuttaysa (Cortex-M'de hizalı 8/16/32-bit, AVR'de 8-bit), `volatile` yeterlidir. Klasik `bayrak = 1` (ISR) → `if (bayrak)` (main) kalıbı budur.
+- **Dikkat:** `main` bayrağı sıfırlıyorsa (`bayrak = 0;`) ve ISR bayrak hâlâ `1` iken tekrar tetiklenirse iki olay **tek olay gibi** görünür. Olayları saymak gerekiyorsa bayrak yerine sayaç kullanılır ve azaltma işlemi kritik bölgede yapılır.
+
+```text
+  volatile          → "Her seferinde gerçekten bellekten oku/yaz"   (derleyici sorunu)
+  Kritik bölge      → "Bu birkaç komutun arasına kesme girmesin"     (eşzamanlılık sorunu)
+  İkisi FARKLI sorunları çözer; paylaşılan sayaçlarda ikisi birlikte gerekir.
+```
+
+---
+
+## 10.5 Konu Sonu Değerlendirme Testi (Otonom Fabrika Robotu - AGV Senaryosu)
 
 1. **Soru ($300\text{ ms}$ Haritalama Yapan Robotta Çarpışma Sensörü):**
    - **Öğrenci Yanıtı:** Interrupt yapmak daha iyi olur; çünkü Polling hem verimsizdir hem de haritalama işlemi bitmeden cihaz durmaz, bu da robota veya çarptığı yere zarar verir. *(Tam puan)*
@@ -114,3 +175,5 @@ flowchart LR
    - **Öğrenci Yanıtı:** Raporu ISR içinde göndermek kesmeyi gereksiz yere uzatır ve `main` işlemlerini kilitler. Flag kullanarak kaza raporu göndermeyi `main` içerisine taşımamız gerekir. *(Tam puan)*
 3. **Soru (`______ uint8_t kaza_bayragi = 0;` Tanımlaması):**
    - **Öğrenci Yanıtı:** `volatile` yazmalıyız; çünkü yazmazsak compiler bu değişkeni önbelleğe alır ve değişken değiştiğinde program bunu anlamaz. *(Tam puan - 3/3 Hatasız)*
+
+> **Düzeltme (2026-12-13):** Soru 3'te derleyicinin değişkeni "önbelleğe" değil **CPU yazmacına** aldığı belirtilmelidir. Ayrıca `volatile` tek başına yarış durumunu önlemez (bkz. 10.4).
