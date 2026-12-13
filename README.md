@@ -22,6 +22,7 @@ Her doküman; konunun teorik altyapısını, mikrodenetleyici ve donanım yazma�
 | **10** | **Interrupt (Kesme)** | Polling vs. Interrupt, ISR tasarımı, `volatile` ve kritik bölge kavramları | [10_interrupt_kesme.md](notes/10_interrupt_kesme.md) |
 | **11** | **Timer ve Zamanlama** | Donanım zamanlayıcıları (PSC/ARR), `millis`, PWM ve bloklamayan kod | [11_timer_ve_zamanlama.md](notes/11_timer_ve_zamanlama.md) |
 | **12** | **Debug ve Datasheet Okuma** | SWD/JTAG, breakpoint, pin çoklama, Datasheet ve Reference Manual analizi | [12_debug_ve_datasheet.md](notes/12_debug_ve_datasheet.md) |
+| **13** | **Temel Elektronik** *(Konu 3'ten önce okunmalı)* | Ohm kanunu, gerilim bölücü, LED direnci, pin akım sınırları, ortak GND, pull-up seçimi, multimetre | [13_temel_elektronik.md](notes/13_temel_elektronik.md) |
 
 ---
 
@@ -39,20 +40,20 @@ Aşağıdaki tablo, ilk kart olan **ESP-WROOM-32** projelerini (P1–P12) 101 ko
 
 | Lab Projesi (ESP32) | Uygulanan 101 Konuları | Eksik Teori (Planlı Not) |
 | :--- | :--- | :--- |
-| **P1** `01_gpio_blink_and_button` | [03](notes/03_elektriksel_sinyaller.md) pull-up, active-low · [06](notes/06_gelistirme_ortamlari.md) toolchain · [07](notes/07_mikrodenetleyici_mimarisi.md) GPIO modları · [09](notes/09_pointer_ve_struct.md) `gpio_config_t` | Temel elektronik (Ohm, LED direnci) |
+| **P1** `01_gpio_blink_and_button` | [03](notes/03_elektriksel_sinyaller.md) pull-up, active-low · [06](notes/06_gelistirme_ortamlari.md) toolchain · [07](notes/07_mikrodenetleyici_mimarisi.md) GPIO modları · [09](notes/09_pointer_ve_struct.md) `gpio_config_t` · [13](notes/13_temel_elektronik.md) LED direnci, pin akımı | — |
 | **P2** `02_gpio_interrupt_debounce` | [10](notes/10_interrupt_kesme.md) ISR, `volatile`, kritik bölge · [03](notes/03_elektriksel_sinyaller.md) kenar seçimi · [05](notes/05_algoritma_kurma.md) mod durum makinesi | Debounce ayrıntısı |
 | **P3** `03_gptimer_ledc_breathe` | [11](notes/11_timer_ve_zamanlama.md) timer, PWM, bloklamayan kod · [03](notes/03_elektriksel_sinyaller.md) duty · [07](notes/07_mikrodenetleyici_mimarisi.md) alternatif fonksiyon | — |
 | **P4** `04_uart_console_adc_meter` | [08](notes/08_haberlesme_protokolleri.md) UART · [04](notes/04_programlama_temelleri.md) dizi/tampon | ADC |
 | **P5** `05_i2c_scan_bmp280_oled` | [08](notes/08_haberlesme_protokolleri.md) I2C adres, ACK, pull-up · [09](notes/09_pointer_ve_struct.md) struct · [12](notes/12_debug_ve_datasheet.md) datasheet | — |
 | **P6** `06_spi_max7219_dot_matrix` | [08](notes/08_haberlesme_protokolleri.md) SPI · [01](notes/01_bit_byte_sayi_sistemleri.md) bit maskeleme · [12](notes/12_debug_ve_datasheet.md) register tablosu | — |
-| **P7** `07_ledc_servo_angle_control` | [03](notes/03_elektriksel_sinyaller.md) darbe genişliği · [11](notes/11_timer_ve_zamanlama.md) PWM hesabı | — |
-| **P8** `08_hcsr04_distance_matrix_bar` | [03](notes/03_elektriksel_sinyaller.md) darbe · [10](notes/10_interrupt_kesme.md) kenar kesmesi · [11](notes/11_timer_ve_zamanlama.md) süre ölçümü | — |
+| **P7** `07_ledc_servo_angle_control` | [03](notes/03_elektriksel_sinyaller.md) darbe genişliği · [11](notes/11_timer_ve_zamanlama.md) PWM hesabı · [13](notes/13_temel_elektronik.md) ayrı besleme, ortak GND | — |
+| **P8** `08_hcsr04_distance_matrix_bar` | [03](notes/03_elektriksel_sinyaller.md) darbe · [10](notes/10_interrupt_kesme.md) kenar kesmesi · [11](notes/11_timer_ve_zamanlama.md) süre ölçümü · [13](notes/13_temel_elektronik.md) gerilim bölücü | — |
 | **P9** `09_freertos_queue_sensor_hub` | [10](notes/10_interrupt_kesme.md) kritik bölge, yarış durumu · [09](notes/09_pointer_ve_struct.md) mesaj struct'ı | RTOS temelleri |
-| **P10** `10_rover_motor_drive_basics` | [02](notes/02_lojik_kapilar.md) H-köprü yön mantığı · [11](notes/11_timer_ve_zamanlama.md) PWM | Motor, H-köprü ve güç beslemesi |
+| **P10** `10_rover_motor_drive_basics` | [02](notes/02_lojik_kapilar.md) H-köprü yön mantığı · [11](notes/11_timer_ve_zamanlama.md) PWM · [13](notes/13_temel_elektronik.md) pil ölçümü | Motor, H-köprü ve güç beslemesi |
 | **P11** `11_wifi_rover_teleop_dashboard` | [05](notes/05_algoritma_kurma.md) failsafe akışı · [04](notes/04_programlama_temelleri.md) | — |
 | **P12** `12_autonomous_obstacle_avoider` | [05](notes/05_algoritma_kurma.md) durum makinesi · [10](notes/10_interrupt_kesme.md) · [11](notes/11_timer_ve_zamanlama.md) | RTOS temelleri |
 
-> **Planlı yeni notlar:** Temel elektronik (Ohm kanunu, LED direnci, pin akım sınırları), ADC, RTOS temelleri (görev, kuyruk, mutex), motor/H-köprü ve güç beslemesi. Her biri ilgili lab projesine gelinmeden önce yazılacaktır.
+> **Planlı yeni notlar:** ADC, RTOS temelleri (görev, kuyruk, mutex), motor/H-köprü ve güç beslemesi. Her biri ilgili lab projesine gelinmeden önce yazılacaktır.
 
 ---
 
@@ -62,7 +63,8 @@ Aşağıdaki tablo, ilk kart olan **ESP-WROOM-32** projelerini (P1–P12) 101 ko
 flowchart LR
     subgraph S1["1. Aşama: Sayısal & Elektriksel"]
         direction TB
-        K1["1. Bit, Byte ve Sayı Sistemleri"] --> K2["2. Lojik Kapılar"]
+        K13["13. Temel Elektronik"] --> K1["1. Bit, Byte ve Sayı Sistemleri"]
+        K1 --> K2["2. Lojik Kapılar"]
         K2 --> K3["3. Elektriksel Sinyaller"]
     end
 
@@ -107,5 +109,6 @@ embedded101/
     ├── 09_pointer_ve_struct.md
     ├── 10_interrupt_kesme.md
     ├── 11_timer_ve_zamanlama.md
-    └── 12_debug_ve_datasheet.md
+    ├── 12_debug_ve_datasheet.md
+    └── 13_temel_elektronik.md
 ```

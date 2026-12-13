@@ -72,6 +72,7 @@ Eğitim sürecinde takip edilecek ana müfredat ve kapsamları:
 10. **Interrupt (Kesme):** Interrupt nedir, polling ile farkı, ISR mantığı, volatile ve gömülü sistemlerde kullanım alanları.
 11. **Timer ve Zamanlama:** Delay, timer, millis, PWM ve bloklayan/bloklamayan kod mantığı.
 12. **Debug ve Datasheet Okuma:** Hata ayıklama, Serial Monitor, breakpoint, pinout, datasheet ve register tablolarını okuma.
+13. **Temel Elektronik (Konu 3'ten önce):** Ohm kanunu, gerilim bölücü, LED akım sınırlama direnci, pin akım sınırları, ortak GND, pull-up değeri seçimi ve multimetre ile ölçüm.
 
 
 
