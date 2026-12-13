@@ -120,3 +120,11 @@ Bunun önüne geçmek için:
 > }
 > ```  
 > **Değerlendirme:** Tamamen doğru.
+
+---
+
+## 🔧 Uygulamada ([embedded-systems-lab](https://github.com/yigitardakidiman/embedded-systems-lab/blob/main/00_docs/proje_semasi_ve_132_proje_rehberi.md))
+
+- **ESP32 P2** `02_gpio_interrupt_debounce`: 4 modlu LED paneli için durum/bayrak mantığı.
+- **ESP32 P11** `11_wifi_rover_teleop_dashboard`: Bağlantı koparsa motorları durduran failsafe akışı.
+- **ESP32 P12** `12_autonomous_obstacle_avoider`: İleri → engel → tara → dön durum makinesi (önce akış diyagramı çiz).

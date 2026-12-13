@@ -42,6 +42,12 @@ Bir eksik kapatıldığında tablodaki satır ~~üstü çizilir~~ ve kapatıldı
 6. Karma deneme sınavı (1–12) → `.sinavlar/sinav_04_genel_degerlendirme.md`
 7. Deneme sınavındaki yanlışların tekrarı ve hafif bir genel tekrar
 
+## Lab köprüsü ([embedded-systems-lab](https://github.com/yigitardakidiman/embedded-systems-lab))
+- Uygulama projeleri lab deposundadır (yerelde `../embedded-systems-lab`). Eşleştirme tablosu `README.md` → "🔧 Uygulama Köprüsü" bölümündedir; her notun sonunda `🔧 Uygulamada` bölümü vardır.
+- Bir konu tekrar edilirken o notun `🔧 Uygulamada` bölümündeki lab projesi hatırlatılır; mümkünse sorular o projenin senaryosundan seçilir.
+- Bir not değiştiğinde (yeni alt başlık, numara değişikliği), lab rehberindeki `📖 101:` linklerinin hâlâ doğru yere gittiği kontrol edilir.
+- **Planlı yeni notlar** (README tablosunun son sütunu): temel elektronik, ADC, RTOS temelleri, motor/H-köprü ve güç. Yeni not eklenince hem README tablosu hem de lab rehberindeki `*planlı*` işareti linkle değiştirilir.
+
 ## Dosya ve commit kuralları
 - Notlar Türkçe yazılır. Diyagramlar ASCII veya Mermaid ile çizilir. Matematik için KaTeX kullanılabilir ama pin adlarında `_` yerine kod biçimi (`` `MOTOR_EN` ``) kullanılır.
 - Commit mesajı biçimi: `docs(review-XX): ...`, `docs(exam-04): ...`, `fix(topic-XX): ...`

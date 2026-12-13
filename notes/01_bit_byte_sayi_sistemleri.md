@@ -318,3 +318,10 @@ if (~x == 0xF0) { // YANLIŞ! Bu koşul ASLA sağlanmaz (false döner)
    - **Öğrenci Cevabı:** OR işlemi, `(1 << 1)` maskesi, yeni değer `0x5E`. *(Doğru - `PORTB |= (1 << 1);`)*
 3. **Soru:** `0x5E` durumundayken diğer pinleri bozmadan **Pin 3'ü LOW** yapmak için terslenecek maske ve yeni Hex değer?
    - **Öğrenci Cevabı:** `~(1 << 3)` maskesi, yeni değer `0x56`. *(Doğru - `PORTB &= ~(1 << 3);`)*
+
+---
+
+## 🔧 Uygulamada ([embedded-systems-lab](https://github.com/yigitardakidiman/embedded-systems-lab/blob/main/00_docs/proje_semasi_ve_132_proje_rehberi.md))
+
+- **ESP32 P6** `06_spi_max7219_dot_matrix`: MAX7219 register adres + veri çerçevesi, font tablosundan sütun baytı üretme (maskeleme, kaydırma).
+- **CRIUS P1** `01_ddr_port_blink`: `DDRx/PORTx/PINx` üzerinde `|=`, `&= ~`, `^=` ile tek pin değiştirme.

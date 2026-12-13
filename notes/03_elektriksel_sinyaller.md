@@ -149,3 +149,13 @@ Bu doküman; dijital ve analog sinyaller, lojik eşikler, boşta kalan (floating
    - **Öğrenci Cevabı:** 1) $2\text{ ms}$, 2) $0.8\text{ ms}$, 3) $1.32\text{V}$. *(Doğru)*
 4. **Soru:** 1 turu 400 adım olan motorun $5$ turu $2$ saniyede dönmesi için DIR pini seviyesi, darbe sayısı ve sinyal frekansı ne olmalıdır?
    - **Öğrenci Cevabı:** 1) HIGH, 2) 2000 darbe, 3) $1000\text{ Hz}$. *(Doğru - $2000 / 2 = 1000\text{ Hz}$)*
+
+---
+
+## 🔧 Uygulamada ([embedded-systems-lab](https://github.com/yigitardakidiman/embedded-systems-lab/blob/main/00_docs/proje_semasi_ve_132_proje_rehberi.md))
+
+- **ESP32 P1** `01_gpio_blink_and_button`: Pull-up direnç, floating pin.
+- **ESP32 P2** `02_gpio_interrupt_debounce`: Kesme için yükselen/düşen kenar seçimi, kontak sıçraması.
+- **ESP32 P3** `03_gptimer_ledc_breathe`: Duty cycle ile LED parlaklığı.
+- **ESP32 P7** `07_ledc_servo_angle_control`: 50 Hz, 0.5–2.5 ms darbe genişliği.
+- **ESP32 P8** `08_hcsr04_distance_matrix_bar`: 10 µs tetik darbesi, Echo darbe süresi, 5V → 3.3V gerilim bölücü.

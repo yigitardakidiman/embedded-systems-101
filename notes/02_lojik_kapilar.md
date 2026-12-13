@@ -160,3 +160,10 @@ flowchart TD
     B --> B1["Bitwise Operatörler: & | ~ ^"]
     L --> L1["Mantıksal Operatörler: && || ! !="]
 ```
+
+---
+
+## 🔧 Uygulamada ([embedded-systems-lab](https://github.com/yigitardakidiman/embedded-systems-lab/blob/main/00_docs/proje_semasi_ve_132_proje_rehberi.md))
+
+- **ESP32 P1** `01_gpio_blink_and_button`: Active-LOW buton mantığı (basılınca `0`).
+- **ESP32 P10** `10_rover_motor_drive_basics`: H-köprü girişlerinde (`IN1/IN2`) yön mantığı ve yasaklı kombinasyonlar.

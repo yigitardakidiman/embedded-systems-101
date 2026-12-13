@@ -111,3 +111,11 @@ flowchart LR
 > 2) Bir kombi kartındaki koda "Software" yerine neden "Firmware" denir?  
 > **Öğrenci Cevabı:** 1) Pin $3.3\text{V}$ olur, LED yanar. 2) Firmware, software'in aksine direkt cihazın kendisini yönetir.  
 > **Değerlendirme:** Tamamen doğru.
+
+---
+
+## 🔧 Uygulamada ([embedded-systems-lab](https://github.com/yigitardakidiman/embedded-systems-lab/blob/main/00_docs/proje_semasi_ve_132_proje_rehberi.md))
+
+- **ESP32 P1** `01_gpio_blink_and_button`: GPIO giriş/çıkış ve pull modları.
+- **ESP32 P3** `03_gptimer_ledc_breathe`: Pinin LEDC çevre birimine devredilmesi (alternatif fonksiyon / GPIO matrix).
+- **STM32 P1** `01_bsrr_blink_user_button`: `MODER/BSRR` ile memory-mapped I/O.

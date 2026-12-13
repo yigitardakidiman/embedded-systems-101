@@ -139,3 +139,11 @@ Reference Manual'deki yazmaç tablolarında 4 temel unsur yer alır:
      - `Reset Değeri: 0x0000 0000` olduğu için başlangıçta `ADON = 0` olduğu gösterildi.
       - Biti `1` yapmak için OR (`X | 1 = 1`), `0` yapmak için AND (`X & 0 = 0`) olduğu hatırlatıldı.
    - **Öğrenci Düzeltmesi:** 1) `0x4001 2408`, 2) Kapalıdır, 3) `|=` (VEYA) operatörü kullanılmalıdır. *(Tam puan - Tam öğrenme doğrulandı)*
+
+---
+
+## 🔧 Uygulamada ([embedded-systems-lab](https://github.com/yigitardakidiman/embedded-systems-lab/blob/main/00_docs/proje_semasi_ve_132_proje_rehberi.md))
+
+- **Tüm projeler:** Pinout ve datasheet okuma.
+- **ESP32 P5** `05_i2c_scan_bmp280_oled`: BMP280 datasheet'inden kalibrasyon ve dönüşüm formülü.
+- **ESP32 P6** `06_spi_max7219_dot_matrix`: MAX7219 register tablosu (decode mode, intensity, scan limit, shutdown).

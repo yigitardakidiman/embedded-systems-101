@@ -202,3 +202,10 @@ flowchart TD
      ```
    - **Rehberlik / Hata Analizi:** `i <= 5` yazıldığında döngünün 6 kez döndüğü ve `i = 5` olduğunda `arr[5]` ile dizi sınırının aşıldığı (buffer overflow) gösterildi.
    - **Öğrenci Düzeltmesi:** `for (int i = 0; i < 5; i++)` olarak sınır düzeltildi. *(Doğru)*
+
+---
+
+## 🔧 Uygulamada ([embedded-systems-lab](https://github.com/yigitardakidiman/embedded-systems-lab/blob/main/00_docs/proje_semasi_ve_132_proje_rehberi.md))
+
+- **Tüm projeler:** `stdint.h` tipleri, `while(1)`, fonksiyonlara bölme.
+- **ESP32 P4** `04_uart_console_adc_meter`: UART'tan gelen karakterleri dizide (tampon) biriktirme, taşma kontrolü.

@@ -225,3 +225,11 @@ flowchart TD
    - **İlk Yanıt:** SPI $3+8=11\text{ pin}$, I2C $3\times 8=24\text{ pin}$.
    - **Düzeltme ve Son Yanıt:** SPI için $3+N$ formülü doğru ($11\text{ pin}$). I2C'de ise tüm sensörler yazılımsal adresle seçildiği için kaç sensör bağlanırsa bağlansın (10 sensörde bile: SPI $3+10=13\text{ pin}$ harcarken) **I2C sadece 2 pin (SDA, SCL)** harcar. *(Tamamlandı)*
 
+
+---
+
+## 🔧 Uygulamada ([embedded-systems-lab](https://github.com/yigitardakidiman/embedded-systems-lab/blob/main/00_docs/proje_semasi_ve_132_proje_rehberi.md))
+
+- **ESP32 P4** `04_uart_console_adc_meter`: UART komut konsolu.
+- **ESP32 P5** `05_i2c_scan_bmp280_oled`: I2C adres tarama, aynı hatta iki cihaz, ACK/NACK, pull-up.
+- **ESP32 P6** `06_spi_max7219_dot_matrix`: SPI master, CS kontrolü.

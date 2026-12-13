@@ -166,3 +166,11 @@ Bu doküman; RAM bellek adresleme mantığını, Pointer (`&` ve `*`) operatörl
      ```
      `GPIOB` doğrudan donanımın adresine erişen bir Struct Pointer olduğu için `->` kullanılır. *(Tam puan - 4/4 Hatasız)*
 
+
+---
+
+## 🔧 Uygulamada ([embedded-systems-lab](https://github.com/yigitardakidiman/embedded-systems-lab/blob/main/00_docs/proje_semasi_ve_132_proje_rehberi.md))
+
+- **ESP32 P1** `01_gpio_blink_and_button`: `gpio_config_t` yapılandırma struct'ı ve adresle (`&`) aktarım.
+- **ESP32 P5** `05_i2c_scan_bmp280_oled`: Sensör kalibrasyon katsayılarını struct'ta tutma.
+- **ESP32 P9** `09_freertos_queue_sensor_hub`: Kuyruk üzerinden struct mesaj gönderme.

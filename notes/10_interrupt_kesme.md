@@ -177,3 +177,11 @@ __set_PRIMASK(primask);              // Eski durumu geri yükle (iç içe kullan
    - **Öğrenci Yanıtı:** `volatile` yazmalıyız; çünkü yazmazsak compiler bu değişkeni önbelleğe alır ve değişken değiştiğinde program bunu anlamaz. *(Tam puan - 3/3 Hatasız)*
 
 > **Düzeltme (2026-12-13):** Soru 3'te derleyicinin değişkeni "önbelleğe" değil **CPU yazmacına** aldığı belirtilmelidir. Ayrıca `volatile` tek başına yarış durumunu önlemez (bkz. 10.4).
+
+---
+
+## 🔧 Uygulamada ([embedded-systems-lab](https://github.com/yigitardakidiman/embedded-systems-lab/blob/main/00_docs/proje_semasi_ve_132_proje_rehberi.md))
+
+- **ESP32 P2** `02_gpio_interrupt_debounce`: GPIO ISR, `IRAM_ATTR`, ISR → görev bayrak/kuyruk.
+- **ESP32 P8** `08_hcsr04_distance_matrix_bar`: Kenar kesmesiyle Echo süresi ölçme.
+- **ESP32 P9** `09_freertos_queue_sensor_hub`: Paylaşılan veride yarış durumu, `mutex` / kritik bölge (10.4).

@@ -157,3 +157,12 @@ Timer donanımı, **`ARR` (Periyot Tavanı)** ve **`CCR` (Capture/Compare Regist
 > **Düzeltme (2026-12-13):**
 > - **Soru 2:** $48\,000$'e bölmek için yazmaca `PSC = 47999` yazılır (16 bite sığar). 250 sayım için `ARR = 249` olmalıdır, `250` değil.
 > - **Soru 3:** `ARR = 2000` iken periyot 2001 sayımdır. Tam %25 ve %80 için `ARR = 1999` seçilirse `CCR = 500` ve `CCR = 1600` doğru olur.
+
+---
+
+## 🔧 Uygulamada ([embedded-systems-lab](https://github.com/yigitardakidiman/embedded-systems-lab/blob/main/00_docs/proje_semasi_ve_132_proje_rehberi.md))
+
+- **ESP32 P3** `03_gptimer_ledc_breathe`: `gptimer` çözünürlük/alarm hesabı (PSC/ARR mantığı), LEDC duty, bloklamayan kod.
+- **ESP32 P7** `07_ledc_servo_angle_control`: Servo için 50 Hz PWM ve duty hesabı.
+- **ESP32 P8** `08_hcsr04_distance_matrix_bar`: `esp_timer_get_time()` ile µs ölçüm ve sayaç farkı (taşma kuralı).
+- **STM32 P3** `03_tim_psc_arr_ccr_pwm`: Bu nottaki PSC/ARR/CCR formüllerinin birebir donanım karşılığı.
