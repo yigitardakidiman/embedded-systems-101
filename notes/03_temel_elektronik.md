@@ -182,7 +182,18 @@ Konu 4'te pull-up direncinin neden gerektiği anlatıldı. Değerin kendisi de �
 | 9 | 3.7 | Pull-up 1 MΩ olursa? | "Floating olmaz mı tekrardan" | Doğru; yavaş kenar (I2C) eklendi |
 | 10 | 3.8 | Akım modunda probları pile dokundurmak | "Direnç az, kısa devre gibi olur" | Doğru |
 
-**Gözlem:** Kavramlar hızlı oturdu. Zorlanılan tek yer, iki adımlı hesapta (önce gerilim farkı, sonra Ohm) adımları kendiliğinden ayırmak oldu. Bölüm sonu alıştırmaları henüz çözülmedi.
+**Gözlem:** Kavramlar hızlı oturdu. Zorlanılan tek yer, iki adımlı hesapta (önce gerilim farkı, sonra Ohm) adımları kendiliğinden ayırmak oldu.
+
+### Bölüm Sonu Alıştırmaları (2026-12-18)
+
+| # | Öğrenci Cevabı | Değerlendirme |
+|---|---|---|
+| 1 | 1.1V / 5 mA → 220 Ω | Doğru, ipucusuz |
+| 2 | 1/110 A; mA'ya çevirmesi istenince 9.09 mA, güvenli | Doğru (birim çevirisi istenerek tamamlandı) |
+| 3 | 2.5V, sınırın hemen üstünde, güvenli değil | Doğru, ipucusuz |
+| 4 | Öğrenci örnek istedi; farklı sayılarla (12V, 3.3V sınır, 10k) örnek çözüldü. Sonra: 0.255, R1 = 300k, R2 = 100k, 2.4V, 24 µA | Örnek sonrası doğru |
+| 5 | 3.3 mA; 10k veya dahili pull-up | Doğru, ipucusuz |
+| 6 | Servo 5V ve yüksek akım ister; HW-131 5V'tan beslenir, GND'ler ortak | Doğru (sinyal → GPIO açıkça söylenmedi) |
 
 ---
 

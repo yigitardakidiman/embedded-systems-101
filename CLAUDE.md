@@ -32,7 +32,7 @@ Hedef: Haftaya yapılacak sınava kadar daha önce işlenen konuları (yeni numa
 | E5 | I2C | Aynı modelden sensörlerde adres çakışması (çözüm: çoklayıcı veya ikinci I2C hattı), hat kapasitansı ve pull-up direnci seçimi. *(Notlar eklendi: 2026-12-13, bölüm 13.7 ve 3.7; tekrar oturumunda doğrulanınca kapatılacak)* | 13, 03 |
 | ~~E6~~ | ~~C~~ | ~~`~` ve integer promotion: `~(uint8_t)x` ifadesinin türü `int`.~~ *(Kapatıldı: 2026-11-25)* | ~~01, 02~~ |
 | ~~E7~~ | ~~PWM~~ | ~~Yazmaç değerleriyle duty = `CCR / (ARR + 1)`.~~ *(Kapatıldı: 2026-12-18, Oturum 3)* | ~~11, sinav_02, sinav_03~~ |
-| E8 | Temel elektronik | Konu 3 başvuru notu olarak yazıldı (2026-12-13). *Eğitmen oturumu yapıldı (2026-12-18, Oturum 4); bölüm sonu alıştırmaları ipucusuz çözülünce kapatılacak.* Konu 4 (Sinyaller) tekrarından önce `agent.md` kurallarıyla işlenmeli; soru-cevap kayıtları nota eklenmeli. | 03 |
+| ~~E8~~ | ~~Temel elektronik~~ | ~~Konu 3 başvuru notu olarak yazıldı (2026-12-13). *Eğitmen oturumu yapıldı (2026-12-18, Oturum 4); bölüm sonu alıştırmaları ipucusuz çözülünce kapatılacak.* Konu 4 (Sinyaller) tekrarından önce `agent.md` kurallarıyla işlenmeli; soru-cevap kayıtları nota eklenmeli.~~ *(Kapatıldı: 2026-12-18, Oturum 4 + bölüm sonu alıştırmaları)* | ~~03~~ |
 | E9 | ADC | Konu 12 başvuru notu olarak yazıldı (2026-12-13); eğitmen oturumu ve bölüm sonu testi yapılmadı. Lab P4 öncesi işlenmeli. | 12 |
 | E10 | RTOS | Konu 15 başvuru notu olarak yazıldı (2026-12-13); eğitmen oturumu ve bölüm sonu testi yapılmadı. Lab P9 öncesi işlenmeli. | 15 |
 | E11 | Motor ve güç | Konu 16 başvuru notu olarak yazıldı (2026-12-13); eğitmen oturumu ve bölüm sonu testi yapılmadı. Lab P10 öncesi işlenmeli. | 16 |
@@ -44,7 +44,7 @@ Bir eksik kapatıldığında tablodaki satır ~~üstü çizilir~~ ve kapatıldı
 1. ~~Bit/byte, maskeleme, lojik kapılar → **E1, E6**~~ *(Oturum 1)*
 2. ~~Genel yoklama turu~~ *(Oturum 2: sağlam 1, 7, 8; silik 6, 9, 11, 14)*
 3. ~~Timer sıfırdan → **E2, E4, E7**~~ *(Oturum 3: üçü de kapatıldı)*
-4. ~~**Temel elektronik (Konu 3)** + datasheet sınır tabloları~~ *(Oturum 4: işlendi; E8 için bölüm sonu alıştırmaları kaldı)*
+4. ~~**Temel elektronik (Konu 3)** + datasheet sınır tabloları~~ *(Oturum 4: E8 kapatıldı)*
 5. Durum makinesi, pointer (`&` / `*`) yazım pratiği; interrupt kritik bölge ipucusuz → **E3, E12**
 6. UART / I2C / SPI (Konu 13) → **E5**
 7. Karma deneme sınavı → `.sinavlar/sinav_04_genel_degerlendirme.md`

@@ -124,3 +124,8 @@ Bu doküman; 1–12. konuların genel sınav öncesi tekrar oturumlarını, öğ
 ### Aralıklı Tekrarda Sorulacak
 - İki adımlı hesap: önce seri gerilim farkı, sonra Ohm (farklı LED rengi ve besleme ile).
 - Gerilim bölücüyü sıfırdan tasarlatma: hedef gerilime göre R1/R2 seçimi ve iki sınır (Absolute Max, V_IH).
+
+### Oturum 4 Ek: Bölüm Sonu Alıştırmaları
+- 6 alıştırmanın 5'i ipucusuz doğru (Alıştırma 2'de yalnızca mA çevirisi istendi).
+- Alıştırma 4 (pil ölçüm bölücüsü tasarımı): öğrenci örnek istedi, farklı sayılarla örnek çözüldü, ardından asıl soru doğru çözüldü.
+- **E8 Kapatıldı (2026-12-18).** Aralıklı tekrarda bölücü tasarımı (hedef gerilim → oran → direnç seçimi → akım) yeni sayılarla örneksiz sorulacak.
