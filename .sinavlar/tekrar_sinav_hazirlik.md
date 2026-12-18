@@ -32,3 +32,43 @@ Bu doküman; 1–12. konuların genel sınav öncesi tekrar oturumlarını, öğ
 
 ### Hâlâ Zayıf Olan / Aralıklı Tekrarda Sorulacak Noktalar
 - `~x` sonrası üst bitleri atarken `(uint8_t)~x` (cast) ile `(~x & 0xFF)` (maskeleme) yazımlarının el alışkanlığı kazanması için **Oturum 3 (Gömülü C Temelleri)** içinde aralıklı tekrar sorusu olarak tekrar sorulacak.
+
+---
+
+## Oturum 2: Genel Yoklama Turu (Konu 1–14, yeni numaralandırma)
+**Tarih:** 2026-12-18  
+**Amaç:** Uzun aradan sonra hangi konuların sağlam, hangilerinin silik olduğunu görmek. Her konudan tek senaryo sorusu soruldu; zayıf cevapta kısa hatırlatma ve benzer soru ile tekrar denendi. Konu 3 ve 12 henüz işlenmediği için atlandı; 15 ve 16 da işlenmedi.
+
+> Bu kayıtta konu numaraları **yeni** numaralandırmaya göredir.
+
+### Soru ve Cevap Kayıtları
+
+| # | Konu | Soru Özeti | Öğrenci Cevabı | Değerlendirme |
+|---|---|---|---|---|
+| **1** | 1 Bit işlemleri | `LED_REG = 0x3C`: binary, Bit 1'i set, Bit 4'ü clear, yeni hex | `0011 1100`; ilk denemede `1<<0` ile OR önerildi, düzeltme sonrası `LED_REG |= 1<<1`; `LED_REG &= ~(1<<4)`; maske `1110 1111`, sonuç `0x2E` | **Doğru (küçük ipucuyla).** Bit numarası 0'dan sayılmalı hatırlatıldı. `~` ile clear ipucusuz doğru (E1 kalıcı). "Hangi bitler HIGH" kısmı cevaplanmadı. |
+| **2** | 2 Lojik kapılar | Rover: Arm açık VE engel yok → motor | Doğruluk tablosu doğru; kapı için ipucu sonrası `A AND (NOT B)` | **Rehberlikle doğru.** Tablodan kapıya geçişte ipucu gerekti. |
+| **3** | 4 Sinyaller | Pull-up'lı, GND'ye bağlı buton: seviyeler, adı, kesme kenarı; direncin görevi; pull-up yoksa | HIGH/LOW, active-low, düşen kenar doğru. Direncin görevi: "pini HIGH'a çeker" (akım sınırlama eksik). Pull-up yoksa: "bir high bir low" | **Büyük ölçüde doğru.** Akım sınırlama (kısa devre önleme) ve "floating" terimi hatırlatıldı. |
+| **4** | 5 C temelleri | `uint8_t toplam` ile 5 ölçümün ortalaması (beklenen 200) | Taşma ve `uint16_t` çözümü ipucusuz. Taşma sonucu hesabı ilk başta hatırlanmadı; `% 256` hatırlatması sonrası 232 → 46 doğru | **Rehberlikle doğru.** |
+| **5** | 6 Algoritma | Tek butonla DUR → İLERİ → GERİ durum makinesi, `enum` + `switch` | İlk başta hatırlanmadı. Hatırlatma sonrası kod adım adım yazıldı. Yolda yapılan hatalar: geçişlerin aynı duruma işaret etmesi, `İLERİ`/`GERİ` (Türkçe karakter), GERİ'de `rover_ileri()` çağrısı, `durum` tanımının eksikliği ve sonundaki `;` | **Silik, rehberlikle kuruldu.** |
+| **6** | 7 Geliştirme ortamları | PC `gcc` ile ESP32 kodu derlenebilir mi, adı | "Hayır, farklı mimari"; "cross compiler" | **Doğru.** |
+| **7** | 8 MCU mimarisi | `const` logo ve `mesafe_cm` nerede tutulur, enerji kesilince ne olur | Logo Flash, mesafe RAM; Flash korunur, RAM gider | **Doğru.** NVS ile kalıcı saklama eklendi. |
+| **8** | 9 Pointer | `hiz_sinirla(uint8_t hiz)` pwm'i neden değiştirmiyor, pointer ile düzelt | Call by value/reference farkı doğru açıklandı. İlk kod: `&hiz = 65`, `if (hiz > 65)`, `hiz_sinirla(pwm)`, tip uyuşmazlığı, `hız`. Düzeltme sonrası `*hiz`, `&pwm` doğru; parametre adında `ı` kaldı | **Kavram sağlam, yazım silik.** `&` / `*` karışıyor. |
+| **9** | 10 Interrupt | `-O2`'de bayrak görülmüyor; `volatile` ≠ atomik; oku + sıfırla korunması | `volatile` ve "değer yazmaçta tutuluyor, RAM'den tekrar okunmuyor" ipucusuz doğru. Yarış durumu doğru tespit edildi. Kritik bölge hatırlanmadı; hatırlatma sonrası `kritik_basla(); kopya = ...; = 0; kritik_bitir(); ekrana_yaz(kopya);` doğru | **Kısmen.** Yazmaç terimi düzelmiş. Kritik bölge rehberlikle kuruldu. |
+| **10** | 11 Timer | 72 MHz'den 1 ms için PSC/ARR | "Bu hesaplamalar bende yok". Formül, `+1` kuralı, 16 bit sınırı ve çarpanlara ayırma ölçütleri anlatıldı. Öğrenci konuyu atlamayı istedi | **Hatırlanmıyor.** Ayrı oturum gerekli. |
+| **11** | 13 Haberleşme | GPS UART: bağlantı, ortak ayar, saatsiz senkron | TX↔RX çapraz, ortak GND, baud rate doğru (yerleri kaymış). Start biti ipucuyla hatırlandı | **Büyük ölçüde doğru.** |
+| **12** | 14 Datasheet | 5V Echo → ESP32 GPIO güvenli mi, hangi tablo | "Pinout sayfası", "kart yanabilir". Tablonun adı bilinmiyordu | **Bilinmiyor.** Absolute Maximum Ratings ve gerilim bölücü çözümü anlatıldı. |
+
+### Hata Analizi ve Kazanımlar
+- **Sağlam:** Konu 1 (E1 kalıcı), 7, 8; Konu 4 ve 13 büyük ölçüde.
+- **Rehberlikle:** Konu 2 (tablodan kapı), 5 (taşma sonucu hesabı), 10 (kritik bölge).
+- **Silik:** Konu 6 (durum makinesi), 9 (`&` / `*` yazımı), 11 (timer hesapları tamamen), 14 (datasheet tabloları).
+- **Tekrarlayan alışkanlık hatası:** Değişken adlarında Türkçe karakter (`İLERİ`, `hız`) ve kopyala-yapıştır kaynaklı yanlış fonksiyon çağrısı.
+- E maddelerinin hiçbiri bu oturumda kapatılmadı: E3'te kritik bölge ipucuyla kuruldu; E2/E4/E7 (timer) hiç sorulamadı.
+
+### Hâlâ Zayıf Olan / Aralıklı Tekrarda Sorulacak Noktalar
+- Timer: PSC/ARR formülü, `+1` kuralı, 16 bit sınırı, `millis` taşması, PWM duty → ayrı oturum (E2, E4, E7).
+- Kritik bölgeyi ipucusuz kurmak (E3).
+- Durum makinesini sıfırdan `enum` + `switch` ile yazmak (lab P2 öncesi).
+- `&` (adres) / `*` (adresteki değer) ayrımı ile kod yazmak.
+- Datasheet: Absolute Maximum Ratings, Recommended Operating Conditions; 5V → 3.3V seviye uyumu (Konu 3 gerilim bölücü ile birlikte).
+- "Hangi bitler HIGH" (bit numarası okuma), doğruluk tablosundan kapıya geçiş.

@@ -40,15 +40,15 @@ Hedef: Haftaya yapılacak sınava kadar daha önce işlenen konuları (yeni numa
 
 Bir eksik kapatıldığında tablodaki satır ~~üstü çizilir~~ ve kapatıldığı tarih yazılır.
 
-### Önerilen tekrar planı (yaklaşık 7 oturum)
-1. Bit/byte, maskeleme, lojik kapılar → **E1, E6**
-2. Sinyaller, timer, PWM, bloklamayan kod → **E2, E4, E7**
-3. Gömülü C temelleri, diziler, pointer ve struct
-4. Interrupt, `volatile`, kritik bölge → **E3**
-5. UART / I2C / SPI (Konu 13), debug ve datasheet (Konu 14) → **E5**
-6. Karma deneme sınavı (daha önce işlenen konular) → `.sinavlar/sinav_04_genel_degerlendirme.md`
-7. Deneme sınavındaki yanlışların tekrarı ve hafif bir genel tekrar
-8. Yeni konular (3, 12, 15, 16 ve 10.5 debounce) `agent.md` kurallarıyla ayrı eğitmen oturumlarında işlenir → **E8–E12**
+### Önerilen tekrar planı (Oturum 2 yoklamasına göre güncellendi: 2026-12-18)
+1. ~~Bit/byte, maskeleme, lojik kapılar → **E1, E6**~~ *(Oturum 1)*
+2. ~~Genel yoklama turu~~ *(Oturum 2: sağlam 1, 7, 8; silik 6, 9, 11, 14)*
+3. **Timer** sıfırdan: PSC/ARR, `millis` taşması, PWM duty → **E2, E4, E7**
+4. **Temel elektronik (Konu 3)** + datasheet sınır tabloları (Konu 14): gerilim bölücü, pull-up, Absolute Maximum Ratings → **E8**
+5. Durum makinesi, pointer (`&` / `*`) yazım pratiği; interrupt kritik bölge ipucusuz → **E3, E12**
+6. UART / I2C / SPI (Konu 13) → **E5**
+7. Karma deneme sınavı → `.sinavlar/sinav_04_genel_degerlendirme.md`
+8. Yeni konular (12 ADC, 15 RTOS, 16 Motor) lab ihtiyacına göre ayrı eğitmen oturumlarında → **E9–E11**
 
 ## Lab köprüsü ([embedded-systems-lab](https://github.com/yigitardakidiman/embedded-systems-lab))
 - Uygulama projeleri lab deposundadır (yerelde `../embedded-systems-lab`). Eşleştirme tablosu `README.md` → "🔧 Uygulama Köprüsü" bölümündedir; her notun sonunda `🔧 Uygulamada` bölümü vardır.
