@@ -106,3 +106,21 @@ Bu doküman; 1–12. konuların genel sınav öncesi tekrar oturumlarını, öğ
 - Frekans ↔ periyot dönüşümünü farklı birimlerle (kHz/µs, 80 MHz ESP32 APB saati) tekrar sor.
 - Hesap sonrasında "65535'e sığıyor mu?" kontrolünü kendiliğinden yapıyor mu? (bu oturumda soru içinde hatırlatıldı)
 - Formülü sembolik yazmak hâlâ zorlayıcı; sayısal örnekten sembole geçiş birkaç kez daha çalışılmalı.
+
+---
+
+## Oturum 4: Temel Elektronik (Konu 3, E8) — İlk Öğretim
+**Tarih:** 2026-12-18  
+**Not:** Bu bir tekrar değil, konunun ilk işlenişi. Soru-cevap tablosu `notes/03_temel_elektronik.md` → "📝 Ders Kaydı" bölümündedir.
+
+### Özet
+- 10 sorunun 9'u doğru; LED direnci hesabı (Soru 4) iki adıma bölününce çözüldü, pekiştirme sorusu (220 Ω → 5.9 mA) ipucusuz doğru.
+- Gerilim bölücü ve LED direnci formülleri öğrencinin kendi Ohm hesaplarından kuruldu.
+- Oturum 2'deki eksikler bağlandı: Pull-up'ın akım sınırlama görevi, floating pin, 5V Echo → 1k/2k bölücü, Absolute Maximum ve V_IH sınırları.
+
+### Durum
+- **E8:** Konu işlendi. Kapatmak için bölüm sonu alıştırmaları (notun "🎯 Alıştırmalar" bölümü) ipucusuz çözülmeli.
+
+### Aralıklı Tekrarda Sorulacak
+- İki adımlı hesap: önce seri gerilim farkı, sonra Ohm (farklı LED rengi ve besleme ile).
+- Gerilim bölücüyü sıfırdan tasarlatma: hedef gerilime göre R1/R2 seçimi ve iki sınır (Absolute Max, V_IH).

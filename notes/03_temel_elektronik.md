@@ -2,7 +2,7 @@
 
 Bu doküman; gerilim, akım ve direnç ilişkisini (Ohm kanunu), gerilim bölücüyü, LED için akım sınırlama direnci hesabını, mikrodenetleyici pinlerinin akım sınırlarını, motor/servo gibi yüklerin neden doğrudan pine bağlanmadığını, ortak toprak (GND) kavramını, pull-up direnç değeri seçimini ve multimetre ile temel ölçümleri içerir.
 
-> ℹ️ **Kayıt durumu:** Bu not eğitmen oturumundan önce başvuru kaynağı olarak yazıldı. Öğrenci soru-cevap kayıtları konu işlendiğinde eklenecek. Bölüm sonundaki alıştırmaların cevapları açılır kutularda.
+> ℹ️ **Kayıt durumu:** Bu not eğitmen oturumundan önce başvuru kaynağı olarak yazıldı. Konu 2026-12-18 tarihinde öğrenciyle işlendi; soru-cevap kaydı "📝 Ders Kaydı" bölümündedir. Bölüm sonundaki alıştırmaların cevapları açılır kutularda.
 
 ---
 
@@ -164,6 +164,25 @@ Konu 4'te pull-up direncinin neden gerektiği anlatıldı. Değerin kendisi de �
 | **Süreklilik (bip)** | Enerjisiz devrede iki uç arası | Kopuk kablo, breadboard rayı, lehim kontrolü |
 
 > ⚠️ **En yaygın hata:** Prob akım soketindeyken gerilim ölçmeye çalışmak. Akım modunda multimetre neredeyse kısa devredir. Kaynağa paralel bağlanırsa kaynağı kısa devre eder ve multimetrenin sigortasını attırır.
+
+---
+
+## 📝 Ders Kaydı: Soru-Cevap (2026-12-18, Oturum 4)
+
+| # | Bölüm | Soru Özeti | Öğrenci Cevabı | Değerlendirme |
+|---|---|---|---|---|
+| 1 | 3.1 | Ohm'u I için düzenle; 3.3V, 1 kΩ → akım | `I = V / R`, 3.3 mA | Doğru |
+| 2 | 3.2 | 5V, 1k + 2k seri: toplam R, akım, 2k üzerindeki gerilim | 3 kΩ, 1.67 mA, 3.34 V | Doğru (formül öğrencinin hesabından kuruldu) |
+| 3 | 3.2 | Dirençler ters takılırsa pin kaç V görür, sorun mu? | 1.67 V, 2.5 V altında HIGH okunmaz | Doğru; V_IH kavramı eklendi |
+| 4 | 3.3 | 3.3V, kırmızı LED (V_f = 2.0V), 10 mA → R | İlk: "hesabı yapamadım". İki adıma bölündü: 1.3 V kalır → `R = V / I`, 130 Ω | Rehberlikle doğru; standart değer seçimi anlatıldı |
+| 5 | 3.3 | Aynı LED, 220 Ω → akım | 1.3 V, 5.9 mA | Doğru, ipucusuz |
+| 6 | 3.4–3.5 | 6V / 200 mA motor neden doğrudan GPIO'ya bağlanmaz? | Pin ~20 mA, motor 200 mA; pin 3.3V, motor 6V | Doğru; geri EMK eklendi |
+| 7 | 3.6 | Servo ayrı 5V'tan beslenmiş, GND bağlanmamış → titriyor | "GND olmadığı için ölçüm yapamaz" | Doğru yönde; referans ve akım dönüş yolu tamamlandı |
+| 8 | 3.7 | Pull-up 330 Ω / 10 kΩ basılı akım, hangisi? | 10 mA, 0.33 mA, 10k (daha az akım) | Doğru |
+| 9 | 3.7 | Pull-up 1 MΩ olursa? | "Floating olmaz mı tekrardan" | Doğru; yavaş kenar (I2C) eklendi |
+| 10 | 3.8 | Akım modunda probları pile dokundurmak | "Direnç az, kısa devre gibi olur" | Doğru |
+
+**Gözlem:** Kavramlar hızlı oturdu. Zorlanılan tek yer, iki adımlı hesapta (önce gerilim farkı, sonra Ohm) adımları kendiliğinden ayırmak oldu. Bölüm sonu alıştırmaları henüz çözülmedi.
 
 ---
 
