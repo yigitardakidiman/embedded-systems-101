@@ -72,3 +72,37 @@ Bu doküman; 1–12. konuların genel sınav öncesi tekrar oturumlarını, öğ
 - `&` (adres) / `*` (adresteki değer) ayrımı ile kod yazmak.
 - Datasheet: Absolute Maximum Ratings, Recommended Operating Conditions; 5V → 3.3V seviye uyumu (Konu 3 gerilim bölücü ile birlikte).
 - "Hangi bitler HIGH" (bit numarası okuma), doğruluk tablosundan kapıya geçiş.
+
+---
+
+## Oturum 3: Timer ve Zamanlama (E2, E4, E7)
+**Tarih:** 2026-12-18  
+**Yöntem:** Oturum 2'de timer konusu "hatırlanmıyor" çıktığı için anlatım yapılmadan önce formül verilmedi. Konu küçük adımlara bölündü; her adımda öğrenci kendi hesabını yaptı, formül en sonda öğrencinin kendi hesabından kuruldu.
+
+### Soru ve Cevap Kayıtları
+
+| # | Soru Özeti | Öğrenci Cevabı | Değerlendirme |
+|---|---|---|---|
+| **1** | 1 MHz sayaç: bir sayım kaç sürer, 1 ms'de kaç sayım? | Önce "ms hesabını nasıl yapıyoruz?" sorusu geldi. $T = 1/f$, birim önekleri (Hz→s, kHz→ms, MHz→µs) ve 10 kHz örneği anlatıldı. Sonra: "1 µs, 1000 sayım" | **Rehberlikle doğru.** Asıl eksik frekans–periyot ilişkisiymiş. |
+| **2** | 72 MHz → 1 MHz için kaça bölünmeli? | "72" | **Doğru.** |
+| **3** | ÷72 için PSC yazmacına ne yazılır? (`PSC + 1` kuralı anlatıldıktan sonra) | "71" | **Doğru.** |
+| **4** | 1 MHz sayaçla 1 ms taşma: kaç adım, ARR? | "1000 adım, ARR 999" | **Doğru.** |
+| **5** | Genel taşma frekansı formülü | İlk deneme: "kafam karıştı". Sayılarla tek satıra yazılıp 72 → (PSC+1) gösterildi; paydanın ikinci çarpanı soruldu: "ARR + 1" | **Rehberlikle doğru.** $f = f_{giris} / ((PSC+1)(ARR+1))$ öğrencinin hesabından kuruldu. |
+| **6** | 500 ms, PSC = 71: kaç adım, ARR, sığar mı? (16 bit sınırı anlatıldıktan sonra) | "500000 adım, ARR 499999, sığmaz" | **Doğru.** |
+| **7** | Sayaç 10 kHz: PSC, ARR, sığar mı? | "PSC 7199, ARR 4999, sığdı galiba" | **Doğru.** (E2'nin tam cevabı) |
+| **8** | ARR = 999, %25 duty: toplam adım, HIGH adım, CCR | "1000 adım, 250 HIGH"; CCR için "neye göre?" sorusu → `sayaç < CCR` örneği üzerinden: "3 adım HIGH, CCR 250" | **Rehberlikle doğru.** |
+| **9** | Duty formülü; ARR = 99, CCR = 40 | "duty = CCR / (ARR+1), %40" | **Doğru, ipucusuz.** (E7) |
+| **10** | 8 bit sayaç, son = 250, T = 10, simdi = 251: (A) `simdi >= son + T`, (B) `simdi - son >= T` | "4, doğru" / "1, yanlış" → A erken çalışıyor | **Doğru.** (öğrenci ilk başta "anladım" deyip sayıları yazmadı; istenince yazdı) |
+| **11** | Taşma sonrası simdi = 4: (B) | "10, doğru zamanda çalışır" | **Doğru.** (E4) |
+
+### Hata Analizi ve Kazanımlar
+- **Kök neden:** Timer hesaplarının hatırlanmamasının asıl sebebi frekans ↔ periyot dönüşümünün ve birim öneklerinin oturmamış olmasıydı. Bu düzelince PSC/ARR adımları hızla ve doğru çözüldü.
+- **E2 (PSC/ARR, 16 bit, −1):** 499999'un sığmadığını kendisi tespit etti, PSC = 7199 / ARR = 4999'u kendisi buldu. (**E2 Kapatıldı**, aralıklı tekrarda farklı frekansla tekrar sorulacak)
+- **E7 (duty = CCR / (ARR+1)):** Formül ipucusuz yazıldı ve uygulandı. CCR'da −1 olmadığı (PSC/ARR ile asimetri) vurgulandı. (**E7 Kapatıldı**)
+- **E4 (`millis` taşması):** 8 bitlik model üzerinde (A)'nın erken tetiklendiği ve (B)'nin taşmadan sonra da doğru çalıştığı hesapla gösterildi. (**E4 Kapatıldı**)
+- **Ek not (E6 bağlantısı):** 8 bitlik model yalnızca hesap kolaylığı içindi. Gerçek C'de `uint8_t` değişkenlerle `simdi - son` önce `int`'e yükseltilir ve −246 çıkar; doğru sonuç için `(uint8_t)(simdi - son)` gerekir. `uint32_t` sayaçlarda bu sorun yoktur. Bir sonraki oturumda sorulabilir.
+
+### Hâlâ Zayıf Olan / Aralıklı Tekrarda Sorulacak Noktalar
+- Frekans ↔ periyot dönüşümünü farklı birimlerle (kHz/µs, 80 MHz ESP32 APB saati) tekrar sor.
+- Hesap sonrasında "65535'e sığıyor mu?" kontrolünü kendiliğinden yapıyor mu? (bu oturumda soru içinde hatırlatıldı)
+- Formülü sembolik yazmak hâlâ zorlayıcı; sayısal örnekten sembole geçiş birkaç kez daha çalışılmalı.

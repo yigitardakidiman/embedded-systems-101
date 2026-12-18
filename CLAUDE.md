@@ -26,12 +26,12 @@ Hedef: Haftaya yapılacak sınava kadar daha önce işlenen konuları (yeni numa
 | # | Konu | Eksik | İlgili dosya |
 |---|---|---|---|
 | ~~E1~~ | ~~Bit işlemleri~~ | ~~Bit sıfırlamada `~` unutuluyor: doğrusu `x &= ~(1 << n)`. `sinav_03` 1.2'de yanlışlıkla doğru sayıldı.~~ *(Kapatıldı: 2026-11-25)* | ~~01, sinav_03, 14~~ |
-| E2 | Timer | PSC/ARR 16 bitlik yazmaçlar (en çok 65535). "PSC = 72000" donanımda mümkün değil. Örnek ayar: PSC = 7199, ARR = 4999 → 500 ms. *(Notlar düzeltildi: 2026-12-13; tekrar oturumunda doğrulanınca kapatılacak)* | 11, sinav_02, sinav_03 |
+| ~~E2~~ | ~~Timer~~ | ~~PSC/ARR 16 bitlik yazmaçlar (en çok 65535). "PSC = 72000" donanımda mümkün değil. Örnek ayar: PSC = 7199, ARR = 4999 → 500 ms.~~ *(Kapatıldı: 2026-12-18, Oturum 3)* | ~~11, sinav_02, sinav_03~~ |
 | E3 | Interrupt | `volatile` ≠ atomik. Oku-değiştir-yaz yarışı (race condition) ve kritik bölge (`__disable_irq`) hiç işlenmedi. "Önbellek" ile "yazmaç" karışıyor. *(Notlar düzeltildi: 2026-12-13, yeni bölüm 10.4; tekrar oturumunda doğrulanınca kapatılacak)* | 10, sinav_02 |
-| E4 | Zamanlama | `millis`/`HAL_GetTick` taşması: neden `simdi - son >= T` doğru, `simdi >= son + T` neden yanlış? *(Notlar düzeltildi: 2026-12-13; tekrar oturumunda doğrulanınca kapatılacak)* | 11, sinav_03 |
+| ~~E4~~ | ~~Zamanlama~~ | ~~`millis`/`HAL_GetTick` taşması: neden `simdi - son >= T` doğru, `simdi >= son + T` neden yanlış?~~ *(Kapatıldı: 2026-12-18, Oturum 3)* | ~~11, sinav_03~~ |
 | E5 | I2C | Aynı modelden sensörlerde adres çakışması (çözüm: çoklayıcı veya ikinci I2C hattı), hat kapasitansı ve pull-up direnci seçimi. *(Notlar eklendi: 2026-12-13, bölüm 13.7 ve 3.7; tekrar oturumunda doğrulanınca kapatılacak)* | 13, 03 |
 | ~~E6~~ | ~~C~~ | ~~`~` ve integer promotion: `~(uint8_t)x` ifadesinin türü `int`.~~ *(Kapatıldı: 2026-11-25)* | ~~01, 02~~ |
-| E7 | PWM | Yazmaç değerleriyle duty = `CCR / (ARR + 1)`. *(Notlar düzeltildi: 2026-12-13; tekrar oturumunda doğrulanınca kapatılacak)* | 11, sinav_02, sinav_03 |
+| ~~E7~~ | ~~PWM~~ | ~~Yazmaç değerleriyle duty = `CCR / (ARR + 1)`.~~ *(Kapatıldı: 2026-12-18, Oturum 3)* | ~~11, sinav_02, sinav_03~~ |
 | E8 | Temel elektronik | Konu 3 başvuru notu olarak yazıldı (2026-12-13) ama eğitmen oturumu ve bölüm sonu testi yapılmadı. Konu 4 (Sinyaller) tekrarından önce `agent.md` kurallarıyla işlenmeli; soru-cevap kayıtları nota eklenmeli. | 03 |
 | E9 | ADC | Konu 12 başvuru notu olarak yazıldı (2026-12-13); eğitmen oturumu ve bölüm sonu testi yapılmadı. Lab P4 öncesi işlenmeli. | 12 |
 | E10 | RTOS | Konu 15 başvuru notu olarak yazıldı (2026-12-13); eğitmen oturumu ve bölüm sonu testi yapılmadı. Lab P9 öncesi işlenmeli. | 15 |
@@ -43,7 +43,7 @@ Bir eksik kapatıldığında tablodaki satır ~~üstü çizilir~~ ve kapatıldı
 ### Önerilen tekrar planı (Oturum 2 yoklamasına göre güncellendi: 2026-12-18)
 1. ~~Bit/byte, maskeleme, lojik kapılar → **E1, E6**~~ *(Oturum 1)*
 2. ~~Genel yoklama turu~~ *(Oturum 2: sağlam 1, 7, 8; silik 6, 9, 11, 14)*
-3. **Timer** sıfırdan: PSC/ARR, `millis` taşması, PWM duty → **E2, E4, E7**
+3. ~~Timer sıfırdan → **E2, E4, E7**~~ *(Oturum 3: üçü de kapatıldı)*
 4. **Temel elektronik (Konu 3)** + datasheet sınır tabloları (Konu 14): gerilim bölücü, pull-up, Absolute Maximum Ratings → **E8**
 5. Durum makinesi, pointer (`&` / `*`) yazım pratiği; interrupt kritik bölge ipucusuz → **E3, E12**
 6. UART / I2C / SPI (Konu 13) → **E5**
