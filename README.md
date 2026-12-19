@@ -35,6 +35,8 @@ Her doküman; konunun teorik altyapısını, mikrodenetleyici ve donanım yazma�
 
 Bu depo **teoriyi** anlatır, [embedded-systems-lab](https://github.com/yigitardakidiman/embedded-systems-lab) ise aynı konuları gerçek kartlar üzerinde **uygulatır**. Önerilen çalışma döngüsü:
 
+> 🤖 Yapay zeka varken kodu neden kendin yazıyorsun? → [Yapay Zeka Devrinde Gömülü Kodu Kendin Yazmak](https://github.com/yigitardakidiman/embedded-systems-lab/blob/main/00_docs/yapay_zeka_devrinde_gomulu_kod.md)
+
 ```text
   101 notunu oku / tekrar et  ──►  Lab projesini yap  ──►  Öğrendiğini 101 notuna geri yaz
           ▲                                                            │
