@@ -36,7 +36,7 @@ Hedef: Haftaya yapılacak sınava kadar daha önce işlenen konuları (yeni numa
 | E9 | ADC | Konu 12 başvuru notu olarak yazıldı (2026-12-13); eğitmen oturumu ve bölüm sonu testi yapılmadı. Lab P4 öncesi işlenmeli. | 12 |
 | E10 | RTOS | Konu 15 başvuru notu olarak yazıldı (2026-12-13); eğitmen oturumu ve bölüm sonu testi yapılmadı. Lab P9 öncesi işlenmeli. | 15 |
 | E11 | Motor ve güç | Konu 16 başvuru notu olarak yazıldı (2026-12-13); eğitmen oturumu ve bölüm sonu testi yapılmadı. Lab P10 öncesi işlenmeli. | 16 |
-| E12 | Debounce | Konu 10.5 başvuru bölümü olarak eklendi (2026-12-13); öğrenciyle işlenmedi. Lab P2 öncesi sorulmalı. | 10 |
+| E12 | Debounce | Konu 10.5 başvuru bölümü olarak eklendi (2026-12-13). Oturum 5 (2026-12-19) ilk kez işlendi: 30 ms = 30000 µs doğru, (B) kalıbı hatırlatmayla kuruldu; Lab P2 ISR debounce öğrenci tarafından yazıldı. *Bir sonraki tekrarda ipucusuz sorulunca kapatılacak.* | 10 |
 
 Bir eksik kapatıldığında tablodaki satır ~~üstü çizilir~~ ve kapatıldığı tarih yazılır.
 

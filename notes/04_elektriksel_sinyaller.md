@@ -155,7 +155,7 @@ Bu doküman; dijital ve analog sinyaller, lojik eşikler, boşta kalan (floating
 ## 🔧 Uygulamada ([embedded-systems-lab](https://github.com/yigitardakidiman/embedded-systems-lab/blob/main/00_docs/proje_semasi_ve_132_proje_rehberi.md))
 
 - **ESP32 P1** [`01_gpio_blink_and_button`](https://github.com/yigitardakidiman/embedded-systems-lab/tree/main/01_ESP_WROOM_32/01_beginner/01_gpio_blink_and_button) ✅: Pull-up direnç, floating pin.
-- **ESP32 P2** `02_gpio_interrupt_debounce`: Kesme için yükselen/düşen kenar seçimi, kontak sıçraması.
+- **ESP32 P2** [`02_gpio_interrupt_debounce`](https://github.com/yigitardakidiman/embedded-systems-lab/tree/main/01_ESP_WROOM_32/01_beginner/02_gpio_interrupt_debounce) ✅: Kesme için yükselen/düşen kenar seçimi, kontak sıçraması.
 - **ESP32 P3** `03_gptimer_ledc_breathe`: Duty cycle ile LED parlaklığı.
 - **ESP32 P7** `07_ledc_servo_angle_control`: 50 Hz, 0.5–2.5 ms darbe genişliği.
 - **ESP32 P8** `08_hcsr04_distance_matrix_bar`: 10 µs tetik darbesi, Echo darbe süresi, 5V → 3.3V gerilim bölücü.

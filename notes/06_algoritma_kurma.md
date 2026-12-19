@@ -125,6 +125,13 @@ Bunun önüne geçmek için:
 
 ## 🔧 Uygulamada ([embedded-systems-lab](https://github.com/yigitardakidiman/embedded-systems-lab/blob/main/00_docs/proje_semasi_ve_132_proje_rehberi.md))
 
-- **ESP32 P2** `02_gpio_interrupt_debounce`: 4 modlu LED paneli için durum/bayrak mantığı.
+- **ESP32 P2** [`02_gpio_interrupt_debounce`](https://github.com/yigitardakidiman/embedded-systems-lab/tree/main/01_ESP_WROOM_32/01_beginner/02_gpio_interrupt_debounce) ✅: 4 modlu LED paneli için durum/bayrak mantığı.
 - **ESP32 P11** `11_wifi_rover_teleop_dashboard`: Bağlantı koparsa motorları durduran failsafe akışı.
 - **ESP32 P12** `12_autonomous_obstacle_avoider`: İleri → engel → tara → dön durum makinesi (önce akış diyagramı çiz).
+
+### 🔬 Uygulamadan: Modu değiştirmek ile modu sürmek ayrı işlerdir (ESP32 P2, 2026-12-19)
+P2'nin ana döngüsünde iki ayrı `switch` var:
+1. **Geçiş switch'i:** Yalnızca bayrak kalkınca çalışır, `mod`'u bir sonrakine geçirir (KAPALI → TEK → KAYAN → HEPSI_YANIP_SONER → KAPALI).
+2. **Çıktı switch'i:** Her turda çalışır, o anki moda göre LED'leri sürer.
+
+Zamana bağlı modlar (kayan ışık, yanıp sönme) uzun `vTaskDelay` ile değil, Konu 11'deki (B) kalıbıyla (`simdi - son_adim >= ADIM_SURESI`) yazılır. Döngü 10 ms'de bir döndüğü için desen akarken basış anında görülür. Döngüsel indeks için `i = (i + 1) % 4` ([P2](https://github.com/yigitardakidiman/embedded-systems-lab/tree/main/01_ESP_WROOM_32/01_beginner/02_gpio_interrupt_debounce)).

@@ -235,6 +235,13 @@ if (gecmis == 0xFF) basili = 0;               // Son 8 okuma hep 1 → kesin bı
 
 ## 🔧 Uygulamada ([embedded-systems-lab](https://github.com/yigitardakidiman/embedded-systems-lab/blob/main/00_docs/proje_semasi_ve_132_proje_rehberi.md))
 
-- **ESP32 P2** `02_gpio_interrupt_debounce`: GPIO ISR, `IRAM_ATTR`, ISR → görev bayrak/kuyruk, zaman damgalı debounce (10.5).
+- **ESP32 P2** [`02_gpio_interrupt_debounce`](https://github.com/yigitardakidiman/embedded-systems-lab/tree/main/01_ESP_WROOM_32/01_beginner/02_gpio_interrupt_debounce) ✅: GPIO ISR, `IRAM_ATTR`, ISR → görev bayrak/kuyruk, zaman damgalı debounce (10.5).
 - **ESP32 P8** `08_hcsr04_distance_matrix_bar`: Kenar kesmesiyle Echo süresi ölçme.
 - **ESP32 P9** `09_freertos_queue_sensor_hub`: Paylaşılan veride yarış durumu, `mutex` / kritik bölge (10.4).
+
+### 🔬 Uygulamadan: ESP-IDF'te kesme + debounce iskeleti (ESP32 P2, 2026-12-19)
+- **Kurulum sırası:** `gpio_config_t`'de `.intr_type = GPIO_INTR_NEGEDGE` → `gpio_install_isr_service(0)` (programda bir kez, tüm GPIO kesmelerini dağıtır) → `gpio_isr_handler_add(pin, isr_adi, NULL)` (ISR adı **parantezsiz**: fonksiyonun adresi verilir).
+- **`IRAM_ATTR`:** ISR flash yerine dahili RAM'de durur; flash meşgulken gelen kesme çökme yaratmaz.
+- **ISR'de debounce:** `esp_timer_get_time()` (µs, `int64_t`) ile `simdi - son_basis >= 30000`. Zaman değişkenleri `int64_t`: `uint32_t` µs ≈ 71.6 dakikada taşar.
+- **Bayrak = anahtar, sayaç değil:** `bayrak = 1;` doğru. `bayrak += 1;` iki hızlı basışta 2 olur ve `if (bayrak == 1)` onu kaçırır; `uint8_t` 256'da da sıfıra döner.
+- **Gözlem:** P1'de 100 ms polling sıçramayı farkında olmadan süzüyordu; NEGEDGE kesmede ise basılı tutmak yeni kenar üretmediği için mod yalnızca bir kez değişir ([P2](https://github.com/yigitardakidiman/embedded-systems-lab/tree/main/01_ESP_WROOM_32/01_beginner/02_gpio_interrupt_debounce)).
