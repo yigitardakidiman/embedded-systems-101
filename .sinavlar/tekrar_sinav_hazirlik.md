@@ -129,3 +129,20 @@ Bu doküman; 1–12. konuların genel sınav öncesi tekrar oturumlarını, öğ
 - 6 alıştırmanın 5'i ipucusuz doğru (Alıştırma 2'de yalnızca mA çevirisi istendi).
 - Alıştırma 4 (pil ölçüm bölücüsü tasarımı): öğrenci örnek istedi, farklı sayılarla örnek çözüldü, ardından asıl soru doğru çözüldü.
 - **E8 Kapatıldı (2026-12-18).** Aralıklı tekrarda bölücü tasarımı (hedef gerilim → oran → direnç seçimi → akım) yeni sayılarla örneksiz sorulacak.
+
+---
+
+## Oturum 5: ESP32 P2 Hazırlığı (Interrupt, Debounce, Kritik Bölge, Durum Makinesi)
+**Tarih:** 2026-12-19
+
+| # | Konu | Öğrenci Cevabı | Değerlendirme |
+|---|---|---|---|
+| 1 | Polling 1.1 s döngüde kısa basış; kesme nasıl çözer | "Basışı kaçırır, kesme anında fark eder" | Doğru (kenarı donanımın yakaladığı eklendi) |
+| 2 | ISR'de `printf`/`vTaskDelay` neden yok; iletişim; anahtar kelime | "ISR kısa olmalı, bayrak kaldırırız, volatile" | Doğru; `IRAM_ATTR` anlatıldı |
+| 3 | Debounce (E12, ilk kez): 30 ms → µs; taşmaya dayanıklı koşul | 30000 µs doğru. Koşul için (B) kalıbı hatırlatıldı; sonra `if (simdi - son_basis >= 30000) { son_basis = simdi; ... }` | Hatırlatmayla doğru |
+| 4 | Kritik bölge, ipucusuz deneme (E3) | Yarış durumu ipucusuz doğru. İlk kod `printf`'i kritik bölgeye koydu; altın kural sorusu → "bilmiyorum"; yerel kopya hatırlatıldı; sonra `;`, tip (`int` → `uint32_t`) ve yazdırılan değişken düzeltildi | **E3 açık kalıyor**: yerel kopya fikri yine hatırlatmayla geldi |
+| 5 | 4 mod durum makinesi | `typedef enum { KAPALI, TEK, KAYAN, HEPSI_YANIP_SONER } mod_t;` ilk denemede; geçiş: tek buton sırayla dolaşır | Doğru (Oturum 2'de silikti, ilerleme var) |
+
+### Aralıklı tekrar
+- E3: P2'de yerel kopya kalıbını gerçek kodda kendisi kurduktan sonra ipucusuz tekrar sorulacak.
+- E12: Debounce'u P2'de uyguladıktan sonra kapatılabilir.
