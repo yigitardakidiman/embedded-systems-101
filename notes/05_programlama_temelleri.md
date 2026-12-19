@@ -209,3 +209,12 @@ flowchart TD
 
 - **Tüm projeler:** `stdint.h` tipleri, `while(1)`, fonksiyonlara bölme.
 - **ESP32 P4** `04_uart_console_adc_meter`: UART'tan gelen karakterleri dizide (tampon) biriktirme, taşma kontrolü.
+
+### 🔬 Uygulamadan: Derlenen ama yanlış çalışan üç satır (ESP32 P1, 2026-12-19)
+| Yazılan | Ne yapar? | Doğrusu |
+| :--- | :--- | :--- |
+| `if (buton = 1)` | `buton`'a 1 **atar**, koşul hep doğru | `if (buton == 1)` |
+| `led_durum == 1;` | Sadece **sorar**, hiçbir şey yazmaz | `led_durum = 1;` |
+| `led_durum != led_durum;` | "Eşit değil mi?" diye sorar, hep yanlış, etkisiz | `led_durum = !led_durum;` (toggle) |
+
+`!=` tek bir karşılaştırma operatörüdür. `= !x` ise "x'in tersini (NOT) hesapla, sonucu yaz" demektir. ESP-IDF `-Werror` ile derlediği için son iki satır "statement with no effect" / "self-comparison" uyarısıyla **derlemede hata** verdi: Sessiz bir mantık hatası derleyici tarafından yakalandı ([P1](https://github.com/yigitardakidiman/embedded-systems-lab/tree/main/01_ESP_WROOM_32/01_beginner/01_gpio_blink_and_button)).

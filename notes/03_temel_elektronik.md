@@ -239,8 +239,13 @@ Konu 4'te pull-up direncinin neden gerektiği anlatıldı. Değerin kendisi de �
 
 ## 🔧 Uygulamada ([embedded-systems-lab](https://github.com/yigitardakidiman/embedded-systems-lab/blob/main/00_docs/proje_semasi_ve_132_proje_rehberi.md))
 
-- **ESP32 P1** `01_gpio_blink_and_button`: LED akım sınırlama direnci (3.3), pin akım sınırı (3.4), buton pull-up değeri (3.7).
+- **ESP32 P1** [`01_gpio_blink_and_button`](https://github.com/yigitardakidiman/embedded-systems-lab/tree/main/01_ESP_WROOM_32/01_beginner/01_gpio_blink_and_button) ✅: LED akım sınırlama direnci (3.3), pin akım sınırı (3.4), buton pull-up değeri (3.7).
 - **ESP32 P5** `05_i2c_scan_bmp280_oled`: Aynı hatta iki modülün pull-up dirençlerinin paralel olması (3.7).
 - **ESP32 P7** `07_ledc_servo_angle_control`: Servonun ayrı kaynaktan beslenmesi ve ortak GND (3.5, 3.6).
 - **ESP32 P8** `08_hcsr04_distance_matrix_bar`: 5V → 3.3V gerilim bölücü (3.2).
 - **ESP32 P10** `10_rover_motor_drive_basics`: Motorların sürücü üzerinden beslenmesi, pil gerilimini ADC ile ölçme (3.2, 3.5).
+
+### 🔬 Uygulamadan: Breadboard'da "değiyor gibi görünen" bağlantı (ESP32 P1, 2026-12-19)
+- **Belirti:** Kod çalışıyor ama LED hiç yanmıyor.
+- **Sebep:** LED bacağı direncin satırı yerine **bir yandaki satıra** takılmıştı. Gözle bağlı görünür ama elektriksel olarak bağlı değildir. Breadboard'da yalnızca **aynı numaralı satırın, oluğun aynı tarafındaki 5 deliği** birbirine bağlıdır.
+- **Eleme testi:** LED'in kablosu GPIO'dan alınıp kartın **3V3** pinine takıldı. Yine yanmayınca sorunun yazılımda değil devrede olduğu kesinleşti. Problemi ikiye bölüp hangi yarıda olduğunu bulmak, en hızlı hata ayıklama yöntemidir (Konu 14).

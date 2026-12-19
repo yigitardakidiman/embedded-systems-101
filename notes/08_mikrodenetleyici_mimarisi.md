@@ -116,6 +116,18 @@ flowchart LR
 
 ## 🔧 Uygulamada ([embedded-systems-lab](https://github.com/yigitardakidiman/embedded-systems-lab/blob/main/00_docs/proje_semasi_ve_132_proje_rehberi.md))
 
-- **ESP32 P1** `01_gpio_blink_and_button`: GPIO giriş/çıkış ve pull modları.
+- **ESP32 P1** [`01_gpio_blink_and_button`](https://github.com/yigitardakidiman/embedded-systems-lab/tree/main/01_ESP_WROOM_32/01_beginner/01_gpio_blink_and_button) ✅: GPIO giriş/çıkış ve pull modları.
 - **ESP32 P3** `03_gptimer_ledc_breathe`: Pinin LEDC çevre birimine devredilmesi (alternatif fonksiyon / GPIO matrix).
 - **STM32 P1** `01_bsrr_blink_user_button`: `MODER/BSRR` ile memory-mapped I/O.
+
+### 🔬 Uygulamadan: ESP32 pinleri eşit değildir (ESP32 P1, 2026-12-19)
+Pin seçmeden önce datasheet'in pin ve strapping bölümüne bakılır:
+
+| ESP32 pinleri | Kısıt |
+| :--- | :--- |
+| GPIO 1, 3 | Seri konsol UART'ı (`idf.py monitor`) |
+| GPIO 6–11 | Dahili flash çipine bağlı, **asla kullanılmaz** |
+| GPIO 34–39 | Yalnızca giriş, dahili pull-up/pull-down yok |
+| GPIO 0, 2, 5, 12, 15 | Strapping: açılışta seviyeleri okunur. GPIO0 açılışta LOW ise çip yükleme moduna girer (BOOT butonu bu yüzden GPIO0'da) |
+
+P1'de LED için GPIO18, buton için kart üzerindeki BOOT (GPIO0) kullanıldı. ESP-IDF'te pin, 64 bitlik `pin_bit_mask` ile seçilir: `(1ULL << pin)`. Sadece `1` yazılırsa 32 bitlik `int` olur ve `1 << 34` taşar ([P1](https://github.com/yigitardakidiman/embedded-systems-lab/tree/main/01_ESP_WROOM_32/01_beginner/01_gpio_blink_and_button)).

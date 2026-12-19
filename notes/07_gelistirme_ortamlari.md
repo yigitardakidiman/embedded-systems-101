@@ -111,5 +111,5 @@ Kodun mikrodenetleyiciye yüklenmesini (Flash) ve çalışırken adım adım izl
 
 ## 🔧 Uygulamada ([embedded-systems-lab](https://github.com/yigitardakidiman/embedded-systems-lab/blob/main/00_docs/proje_semasi_ve_132_proje_rehberi.md))
 
-- **ESP32 P1** `01_gpio_blink_and_button`: ESP-IDF kurulumu, `idf.py build flash monitor`, çapraz derleyici zinciri.
+- **ESP32 P1** [`01_gpio_blink_and_button`](https://github.com/yigitardakidiman/embedded-systems-lab/tree/main/01_ESP_WROOM_32/01_beginner/01_gpio_blink_and_button) ✅: ESP-IDF kurulumu, `idf.py build flash monitor`, çapraz derleyici zinciri.
 - **Linux kartı:** `10_RPi_Zero_W_Linux` projeleri Linux'u gömülü tarafta kullanır.
