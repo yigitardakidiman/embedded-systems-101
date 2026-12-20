@@ -1,112 +1,117 @@
-# Gömülü Yazılım ve Donanım Temelleri (Embedded 101)
+# Embedded Software and Hardware Fundamentals (Embedded 101)
 
-Bu depo; sayısal mantık, temel elektronik ve elektriksel sinyallerden başlayıp gömülü C, mikrodenetleyici mimarisi, kesmeler, zamanlayıcılar, ADC, haberleşme protokolleri, hata ayıklama, RTOS ve motor/güç tasarımına kadar uzanan konuları adım adım ele alan modüler bir gömülü sistemler başvuru kaynağıdır.
+**English** · [Türkçe](README.tr.md)
+
+This repository is a modular embedded systems reference that covers topics step by step, starting from digital logic, basic electronics and electrical signals, and moving on to embedded C, microcontroller architecture, interrupts, timers, ADC, communication protocols, debugging, RTOS and motor/power design.
+
+> ℹ️ The notes linked below are written in Turkish.
 
 ---
 
-## 📌 Konular ve Başvuru Notları
+## 📌 Topics and Reference Notes
 
-Her doküman; konunun teorik altyapısını, mikrodenetleyici ve donanım yazmaçları (register) üzerindeki gerçek karşılıklarını ve pratik mühendislik senaryolarını içerir. Konular **önerilen öğrenme sırasıyla** numaralandırılmıştır:
+Each document covers the theory behind the topic, how it maps to the actual microcontroller and hardware registers, and practical engineering scenarios. Topics are numbered in the **recommended learning order**:
 
-| # | Konu Başlığı | Kapsam | Doküman |
+| # | Topic | Scope | Document |
 |:---:|---|---|---|
-| **1** | **Bit, Byte ve Sayı Sistemleri** | Binary, Decimal, Hexadecimal, bit maskeleme ve kaydırma işlemleri | [01_bit_byte_sayi_sistemleri.md](notes/01_bit_byte_sayi_sistemleri.md) |
-| **2** | **Lojik Kapılar** | AND, OR, NOT, XOR kapıları, doğruluk tabloları ve donanım mantığı | [02_lojik_kapilar.md](notes/02_lojik_kapilar.md) |
-| **3** | **Temel Elektronik** | Ohm kanunu, gerilim bölücü, LED direnci, pin akım sınırları, ortak GND, pull-up seçimi, multimetre | [03_temel_elektronik.md](notes/03_temel_elektronik.md) |
-| **4** | **Elektriksel Sinyaller** | HIGH/LOW, yükselen/düşen kenar, kare dalga, PWM ve STEP sinyalleri | [04_elektriksel_sinyaller.md](notes/04_elektriksel_sinyaller.md) |
-| **5** | **Programlama Temelleri (Gömülü C)** | Veri tipleri, koşullu ifadeler, döngüler, fonksiyonlar ve diziler | [05_programlama_temelleri.md](notes/05_programlama_temelleri.md) |
-| **6** | **Algoritma Kurma** | Problem analizi, durum geçişleri, akış diyagramları ve sözde kod | [06_algoritma_kurma.md](notes/06_algoritma_kurma.md) |
-| **7** | **Geliştirme Ortamları ve İşletim Sistemleri** | IDE, VS Code, çapraz derleyici (cross-compiler), Linux ve Ubuntu | [07_gelistirme_ortamlari.md](notes/07_gelistirme_ortamlari.md) |
-| **8** | **Mikrodenetleyici Mimarisi** | MCU, CPU, RAM, Flash, GPIO, register yapısı ve firmware kavramları | [08_mikrodenetleyici_mimarisi.md](notes/08_mikrodenetleyici_mimarisi.md) |
-| **9** | **Pointer ve Struct** | Bellek adresleri, pointer aritmetiği, referansla aktarım ve struct yapıları | [09_pointer_ve_struct.md](notes/09_pointer_ve_struct.md) |
-| **10** | **Interrupt (Kesme)** | Polling vs. Interrupt, ISR tasarımı, `volatile`, kritik bölge ve debounce | [10_interrupt_kesme.md](notes/10_interrupt_kesme.md) |
-| **11** | **Timer ve Zamanlama** | Donanım zamanlayıcıları (PSC/ARR), `millis` ve taşması, PWM ve bloklamayan kod | [11_timer_ve_zamanlama.md](notes/11_timer_ve_zamanlama.md) |
-| **12** | **ADC ve Analog Okuma** | Çözünürlük, referans gerilimi, Nyquist, kaynak empedansı, filtreleme, ESP32 ADC tuzakları | [12_adc_analog_okuma.md](notes/12_adc_analog_okuma.md) |
-| **13** | **Haberleşme Protokolleri (UART, I2C, SPI)** | Seri haberleşme mimarileri, paket anatomisi, I2C adres çakışması ve hat tasarımı | [13_haberlesme_protokolleri.md](notes/13_haberlesme_protokolleri.md) |
-| **14** | **Debug ve Datasheet Okuma** | SWD/JTAG, breakpoint, pin çoklama, Datasheet ve Reference Manual analizi | [14_debug_ve_datasheet.md](notes/14_debug_ve_datasheet.md) |
-| **15** | **RTOS Temelleri (FreeRTOS)** | Görev, zamanlayıcı, öncelik, kuyruk, mutex/semafor, priority inversion, ESP32 ayrıntıları | [15_rtos_temelleri.md](notes/15_rtos_temelleri.md) |
-| **16** | **DC Motor, H-Köprü ve Güç Tasarımı** | Motor davranışı, H-köprü, PWM ile hız, motor sürücüleri, güç bütçesi, regülatör, brown-out | [16_motor_hkopru_guc.md](notes/16_motor_hkopru_guc.md) |
+| **1** | **Bits, Bytes and Number Systems** | Binary, decimal, hexadecimal, bit masking and shift operations | [01_bit_byte_sayi_sistemleri.md](notes/01_bit_byte_sayi_sistemleri.md) |
+| **2** | **Logic Gates** | AND, OR, NOT, XOR gates, truth tables and hardware logic | [02_lojik_kapilar.md](notes/02_lojik_kapilar.md) |
+| **3** | **Basic Electronics** | Ohm's law, voltage divider, LED resistor, pin current limits, common GND, pull-up selection, multimeter | [03_temel_elektronik.md](notes/03_temel_elektronik.md) |
+| **4** | **Electrical Signals** | HIGH/LOW, rising/falling edge, square wave, PWM and STEP signals | [04_elektriksel_sinyaller.md](notes/04_elektriksel_sinyaller.md) |
+| **5** | **Programming Basics (Embedded C)** | Data types, conditionals, loops, functions and arrays | [05_programlama_temelleri.md](notes/05_programlama_temelleri.md) |
+| **6** | **Building Algorithms** | Problem analysis, state transitions, flowcharts and pseudocode | [06_algoritma_kurma.md](notes/06_algoritma_kurma.md) |
+| **7** | **Development Environments and Operating Systems** | IDE, VS Code, cross-compiler, Linux and Ubuntu | [07_gelistirme_ortamlari.md](notes/07_gelistirme_ortamlari.md) |
+| **8** | **Microcontroller Architecture** | MCU, CPU, RAM, Flash, GPIO, register layout and firmware concepts | [08_mikrodenetleyici_mimarisi.md](notes/08_mikrodenetleyici_mimarisi.md) |
+| **9** | **Pointers and Structs** | Memory addresses, pointer arithmetic, pass by reference and structs | [09_pointer_ve_struct.md](notes/09_pointer_ve_struct.md) |
+| **10** | **Interrupts** | Polling vs. interrupts, ISR design, `volatile`, critical sections and debounce | [10_interrupt_kesme.md](notes/10_interrupt_kesme.md) |
+| **11** | **Timers and Timing** | Hardware timers (PSC/ARR), `millis` and its overflow, PWM and non-blocking code | [11_timer_ve_zamanlama.md](notes/11_timer_ve_zamanlama.md) |
+| **12** | **ADC and Analog Reading** | Resolution, reference voltage, Nyquist, source impedance, filtering, ESP32 ADC pitfalls | [12_adc_analog_okuma.md](notes/12_adc_analog_okuma.md) |
+| **13** | **Communication Protocols (UART, I2C, SPI)** | Serial communication architectures, packet anatomy, I2C address conflicts and bus design | [13_haberlesme_protokolleri.md](notes/13_haberlesme_protokolleri.md) |
+| **14** | **Debugging and Reading Datasheets** | SWD/JTAG, breakpoints, pin multiplexing, datasheet and reference manual analysis | [14_debug_ve_datasheet.md](notes/14_debug_ve_datasheet.md) |
+| **15** | **RTOS Basics (FreeRTOS)** | Tasks, scheduler, priorities, queues, mutexes/semaphores, priority inversion, ESP32 specifics | [15_rtos_temelleri.md](notes/15_rtos_temelleri.md) |
+| **16** | **DC Motors, H-Bridges and Power Design** | Motor behavior, H-bridge, PWM speed control, motor drivers, power budget, regulators, brown-out | [16_motor_hkopru_guc.md](notes/16_motor_hkopru_guc.md) |
 
-> ℹ️ **Numaralandırma değişikliği (2026-12-13):** Konular öğrenme sırasına göre yeniden numaralandırıldı. Eski → yeni: 3 → 4, 4 → 5, 5 → 6, 6 → 7, 7 → 8, 8 → 13, 12 → 14. Konu 3, 12, 15 ve 16 yeni eklendi. `.sinavlar/` altındaki eski sınav kayıtlarında geçen konu numaraları **eski** numaralandırmaya göredir.
+> ℹ️ **Renumbering (2026-12-13):** Topics were renumbered to follow the learning order. Old → new: 3 → 4, 4 → 5, 5 → 6, 6 → 7, 7 → 8, 8 → 13, 12 → 14. Topics 3, 12, 15 and 16 are new. Topic numbers in the older exam records under `.sinavlar/` follow the **old** numbering.
 
 ---
 
-## 🔧 Uygulama Köprüsü: [embedded-systems-lab](https://github.com/yigitardakidiman/embedded-systems-lab)
+## 🔧 Hands-on Companion: [embedded-systems-lab](https://github.com/yigitardakidiman/embedded-systems-lab)
 
-Bu depo **teoriyi** anlatır, [embedded-systems-lab](https://github.com/yigitardakidiman/embedded-systems-lab) ise aynı konuları gerçek kartlar üzerinde **uygulatır**. Önerilen çalışma döngüsü:
+This repository explains the **theory**, and [embedded-systems-lab](https://github.com/yigitardakidiman/embedded-systems-lab) has you **apply** the same topics on real boards. Suggested study loop:
 
-> 🤖 Yapay zeka varken kodu neden kendin yazıyorsun? → [Yapay Zeka Devrinde Gömülü Kodu Kendin Yazmak](https://github.com/yigitardakidiman/embedded-systems-lab/blob/main/00_docs/yapay_zeka_devrinde_gomulu_kod.md)
+> 🤖 Why write the code yourself when AI exists? → [Writing Embedded Code Yourself in the Age of AI](https://github.com/yigitardakidiman/embedded-systems-lab/blob/main/00_docs/yapay_zeka_devrinde_gomulu_kod.md)
 
 ```text
-  101 notunu oku / tekrar et  ──►  Lab projesini yap  ──►  Öğrendiğini 101 notuna geri yaz
+  Read / review the 101 note  ──►  Build the lab project  ──►  Write what you learned back into the 101 note
           ▲                                                            │
           └────────────────────────────────────────────────────────────┘
 ```
 
-Aşağıdaki tablo, ilk kart olan **ESP-WROOM-32** projelerini (P1–P12) 101 konularıyla eşleştirir. Diğer kartlar da aynı P1–P8 sırasını izler. Proje ayrıntıları: **[132 Proje Rehberi](https://github.com/yigitardakidiman/embedded-systems-lab/blob/main/00_docs/proje_semasi_ve_132_proje_rehberi.md)**.
+The table below maps the projects for the first board, **ESP-WROOM-32** (P1–P12), to the 101 topics. The other boards follow the same P1–P8 order. Project details: **[132 Project Guide](https://github.com/yigitardakidiman/embedded-systems-lab/blob/main/00_docs/proje_semasi_ve_132_proje_rehberi.md)**.
 
-| Lab Projesi (ESP32) | Uygulanan 101 Konuları | Eksik Teori |
+| Lab Project (ESP32) | 101 Topics Applied | Missing Theory |
 | :--- | :--- | :--- |
-| **P1** `01_gpio_blink_and_button` | [04](notes/04_elektriksel_sinyaller.md) pull-up, active-low · [07](notes/07_gelistirme_ortamlari.md) toolchain · [08](notes/08_mikrodenetleyici_mimarisi.md) GPIO modları · [09](notes/09_pointer_ve_struct.md) `gpio_config_t` · [03](notes/03_temel_elektronik.md) LED direnci, pin akımı | — |
-| **P2** `02_gpio_interrupt_debounce` | [10](notes/10_interrupt_kesme.md) ISR, `volatile`, kritik bölge · [04](notes/04_elektriksel_sinyaller.md) kenar seçimi · [06](notes/06_algoritma_kurma.md) mod durum makinesi · [10.5](notes/10_interrupt_kesme.md) debounce | — |
-| **P3** `03_gptimer_ledc_breathe` | [11](notes/11_timer_ve_zamanlama.md) timer, PWM, bloklamayan kod · [04](notes/04_elektriksel_sinyaller.md) duty · [08](notes/08_mikrodenetleyici_mimarisi.md) alternatif fonksiyon | — |
-| **P4** `04_uart_console_adc_meter` | [13](notes/13_haberlesme_protokolleri.md) UART · [05](notes/05_programlama_temelleri.md) dizi/tampon · [12](notes/12_adc_analog_okuma.md) ADC, kalibrasyon | — |
-| **P5** `05_i2c_scan_bmp280_oled` | [13](notes/13_haberlesme_protokolleri.md) I2C adres, ACK, pull-up · [09](notes/09_pointer_ve_struct.md) struct · [14](notes/14_debug_ve_datasheet.md) datasheet · [13.7](notes/13_haberlesme_protokolleri.md) adres çakışması | — |
-| **P6** `06_spi_max7219_dot_matrix` | [13](notes/13_haberlesme_protokolleri.md) SPI · [01](notes/01_bit_byte_sayi_sistemleri.md) bit maskeleme · [14](notes/14_debug_ve_datasheet.md) register tablosu | — |
-| **P7** `07_ledc_servo_angle_control` | [04](notes/04_elektriksel_sinyaller.md) darbe genişliği · [11](notes/11_timer_ve_zamanlama.md) PWM hesabı · [03](notes/03_temel_elektronik.md) ayrı besleme, ortak GND | — |
-| **P8** `08_hcsr04_distance_matrix_bar` | [04](notes/04_elektriksel_sinyaller.md) darbe · [10](notes/10_interrupt_kesme.md) kenar kesmesi · [11](notes/11_timer_ve_zamanlama.md) süre ölçümü · [03](notes/03_temel_elektronik.md) gerilim bölücü | — |
-| **P9** `09_freertos_queue_sensor_hub` | [10](notes/10_interrupt_kesme.md) kritik bölge, yarış durumu · [09](notes/09_pointer_ve_struct.md) mesaj struct'ı · [15](notes/15_rtos_temelleri.md) görev, kuyruk, mutex | — |
-| **P10** `10_rover_motor_drive_basics` | [02](notes/02_lojik_kapilar.md) H-köprü yön mantığı · [11](notes/11_timer_ve_zamanlama.md) PWM · [03](notes/03_temel_elektronik.md) pil ölçümü · [16](notes/16_motor_hkopru_guc.md) H-köprü, PWM, güç · [12](notes/12_adc_analog_okuma.md) pil ölçümü | — |
-| **P11** `11_wifi_rover_teleop_dashboard` | [06](notes/06_algoritma_kurma.md) failsafe akışı · [05](notes/05_programlama_temelleri.md) · [12.7](notes/12_adc_analog_okuma.md) Wi-Fi + ADC1 · [16](notes/16_motor_hkopru_guc.md) failsafe fren | — |
-| **P12** `12_autonomous_obstacle_avoider` | [06](notes/06_algoritma_kurma.md) durum makinesi · [10](notes/10_interrupt_kesme.md) · [11](notes/11_timer_ve_zamanlama.md) · [15](notes/15_rtos_temelleri.md) görev öncelikleri · [16](notes/16_motor_hkopru_guc.md) tank sürüşü | — |
+| **P1** `01_gpio_blink_and_button` | [04](notes/04_elektriksel_sinyaller.md) pull-up, active-low · [07](notes/07_gelistirme_ortamlari.md) toolchain · [08](notes/08_mikrodenetleyici_mimarisi.md) GPIO modes · [09](notes/09_pointer_ve_struct.md) `gpio_config_t` · [03](notes/03_temel_elektronik.md) LED resistor, pin current | — |
+| **P2** `02_gpio_interrupt_debounce` | [10](notes/10_interrupt_kesme.md) ISR, `volatile`, critical section · [04](notes/04_elektriksel_sinyaller.md) edge selection · [06](notes/06_algoritma_kurma.md) mode state machine · [10.5](notes/10_interrupt_kesme.md) debounce | — |
+| **P3** `03_gptimer_ledc_breathe` | [11](notes/11_timer_ve_zamanlama.md) timer, PWM, non-blocking code · [04](notes/04_elektriksel_sinyaller.md) duty · [08](notes/08_mikrodenetleyici_mimarisi.md) alternate function | — |
+| **P4** `04_uart_console_adc_meter` | [13](notes/13_haberlesme_protokolleri.md) UART · [05](notes/05_programlama_temelleri.md) arrays/buffers · [12](notes/12_adc_analog_okuma.md) ADC, calibration | — |
+| **P5** `05_i2c_scan_bmp280_oled` | [13](notes/13_haberlesme_protokolleri.md) I2C address, ACK, pull-up · [09](notes/09_pointer_ve_struct.md) struct · [14](notes/14_debug_ve_datasheet.md) datasheet · [13.7](notes/13_haberlesme_protokolleri.md) address conflicts | — |
+| **P6** `06_spi_max7219_dot_matrix` | [13](notes/13_haberlesme_protokolleri.md) SPI · [01](notes/01_bit_byte_sayi_sistemleri.md) bit masking · [14](notes/14_debug_ve_datasheet.md) register table | — |
+| **P7** `07_ledc_servo_angle_control` | [04](notes/04_elektriksel_sinyaller.md) pulse width · [11](notes/11_timer_ve_zamanlama.md) PWM calculation · [03](notes/03_temel_elektronik.md) separate supply, common GND | — |
+| **P8** `08_hcsr04_distance_matrix_bar` | [04](notes/04_elektriksel_sinyaller.md) pulses · [10](notes/10_interrupt_kesme.md) edge interrupt · [11](notes/11_timer_ve_zamanlama.md) duration measurement · [03](notes/03_temel_elektronik.md) voltage divider | — |
+| **P9** `09_freertos_queue_sensor_hub` | [10](notes/10_interrupt_kesme.md) critical section, race condition · [09](notes/09_pointer_ve_struct.md) message struct · [15](notes/15_rtos_temelleri.md) tasks, queues, mutexes | — |
+| **P10** `10_rover_motor_drive_basics` | [02](notes/02_lojik_kapilar.md) H-bridge direction logic · [11](notes/11_timer_ve_zamanlama.md) PWM · [03](notes/03_temel_elektronik.md) battery measurement · [16](notes/16_motor_hkopru_guc.md) H-bridge, PWM, power · [12](notes/12_adc_analog_okuma.md) battery measurement | — |
+| **P11** `11_wifi_rover_teleop_dashboard` | [06](notes/06_algoritma_kurma.md) failsafe flow · [05](notes/05_programlama_temelleri.md) · [12.7](notes/12_adc_analog_okuma.md) Wi-Fi + ADC1 · [16](notes/16_motor_hkopru_guc.md) failsafe braking | — |
+| **P12** `12_autonomous_obstacle_avoider` | [06](notes/06_algoritma_kurma.md) state machine · [10](notes/10_interrupt_kesme.md) · [11](notes/11_timer_ve_zamanlama.md) · [15](notes/15_rtos_temelleri.md) task priorities · [16](notes/16_motor_hkopru_guc.md) tank steering | — |
 
-> ✅ Tüm lab projelerinin ihtiyaç duyduğu teori notları mevcut. Lab ilerledikçe yeni ihtiyaçlar bu tabloya eklenir.
+> ✅ Theory notes for everything the lab projects need are in place. New needs are added to this table as the lab progresses.
 
-## 🗺️ Konu Yol Haritası
+## 🗺️ Topic Roadmap
 
 ```mermaid
 flowchart LR
-    subgraph S1["1. Aşama: Sayısal & Elektriksel"]
+    subgraph S1["Stage 1: Digital & Electrical"]
         direction TB
-        K1["1. Bit, Byte ve Sayı Sistemleri"] --> K2["2. Lojik Kapılar"]
-        K2 --> K3["3. Temel Elektronik"]
-        K3 --> K4["4. Elektriksel Sinyaller"]
+        K1["1. Bits, Bytes and Number Systems"] --> K2["2. Logic Gates"]
+        K2 --> K3["3. Basic Electronics"]
+        K3 --> K4["4. Electrical Signals"]
     end
 
-    subgraph S2["2. Aşama: Gömülü C & MCU"]
+    subgraph S2["Stage 2: Embedded C & MCU"]
         direction TB
-        K5["5. Programlama Temelleri (C)"] --> K6["6. Algoritma Kurma"]
-        K6 --> K7["7. Geliştirme Ortamları & İS"]
-        K7 --> K8["8. Mikrodenetleyici Mimarisi"]
-        K8 --> K9["9. Pointer ve Struct"]
+        K5["5. Programming Basics (C)"] --> K6["6. Building Algorithms"]
+        K6 --> K7["7. Dev Environments & OS"]
+        K7 --> K8["8. Microcontroller Architecture"]
+        K8 --> K9["9. Pointers and Structs"]
     end
 
-    subgraph S3["3. Aşama: Çevre Birimleri"]
+    subgraph S3["Stage 3: Peripherals"]
         direction TB
-        K10["10. Interrupt & volatile"] --> K11["11. Timer ve PWM"]
+        K10["10. Interrupts & volatile"] --> K11["11. Timers and PWM"]
         K11 --> K12["12. ADC"]
-        K12 --> K13["13. Haberleşme (UART/I2C/SPI)"]
+        K12 --> K13["13. Communication (UART/I2C/SPI)"]
     end
 
-    subgraph S4["4. Aşama: Sistem & Pratik"]
+    subgraph S4["Stage 4: Systems & Practice"]
         direction TB
-        K14["14. Debug & Datasheet"] --> K15["15. RTOS Temelleri"]
-        K15 --> K16["16. Motor, H-Köprü & Güç"]
+        K14["14. Debugging & Datasheets"] --> K15["15. RTOS Basics"]
+        K15 --> K16["16. Motors, H-Bridges & Power"]
     end
 
     S1 --> S2 --> S3 --> S4
 ```
 
-> 💡 Bu sıra, [embedded-systems-lab](https://github.com/yigitardakidiman/embedded-systems-lab) projelerinin sırasıyla örtüşür: P1 GPIO (3–8) → P2 Kesme (10) → P3 Timer (11) → P4 UART + ADC (12–13) → P5–P6 I2C/SPI (13) → P9 RTOS (15) → P10 Rover (16).
+> 💡 This order lines up with the [embedded-systems-lab](https://github.com/yigitardakidiman/embedded-systems-lab) project order: P1 GPIO (3–8) → P2 Interrupts (10) → P3 Timers (11) → P4 UART + ADC (12–13) → P5–P6 I2C/SPI (13) → P9 RTOS (15) → P10 Rover (16).
 
 ---
 
-## 🗂️ Dizin Yapısı
+## 🗂️ Directory Structure
 
 ```text
 embedded101/
-├── README.md                             # Konu dizini ve yol haritası
-└── notes/                                # Konu bazlı modüler başvuru notları
+├── README.md                             # Topic index and roadmap (English)
+├── README.tr.md                          # Topic index and roadmap (Turkish)
+└── notes/                                # Modular reference notes, one per topic
     ├── 01_bit_byte_sayi_sistemleri.md
     ├── 02_lojik_kapilar.md
     ├── 03_temel_elektronik.md
