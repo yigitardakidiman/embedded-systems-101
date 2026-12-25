@@ -36,7 +36,7 @@ Hedef: Haftaya yapılacak sınava kadar daha önce işlenen konuları (yeni numa
 | E9 | ADC | Konu 12 başvuru notu olarak yazıldı (2026-12-13); eğitmen oturumu ve bölüm sonu testi yapılmadı. Lab P4 öncesi işlenmeli. | 12 |
 | E10 | RTOS | Konu 15 başvuru notu olarak yazıldı (2026-12-13); eğitmen oturumu ve bölüm sonu testi yapılmadı. Lab P9 öncesi işlenmeli. | 15 |
 | E11 | Motor ve güç | Konu 16 başvuru notu olarak yazıldı (2026-12-13); eğitmen oturumu ve bölüm sonu testi yapılmadı. Lab P10 öncesi işlenmeli. | 16 |
-| E12 | Debounce | Konu 10.5 başvuru bölümü olarak eklendi (2026-12-13). Oturum 5 (2026-12-19) ilk kez işlendi: 30 ms = 30000 µs doğru, (B) kalıbı hatırlatmayla kuruldu; Lab P2 ISR debounce öğrenci tarafından yazıldı. *Bir sonraki tekrarda ipucusuz sorulunca kapatılacak.* | 10 |
+| ~~E12~~ | ~~Debounce~~ | ~~Konu 10.5 başvuru bölümü olarak eklendi (2026-12-13). Oturum 5 (2026-12-19) ilk kez işlendi: 30 ms = 30000 µs doğru, (B) kalıbı hatırlatmayla kuruldu; Lab P2 ISR debounce öğrenci tarafından yazıldı.~~ *(Kapatıldı: 2026-12-25, Oturum 6)* | ~~10~~ |
 
 Bir eksik kapatıldığında tablodaki satır ~~üstü çizilir~~ ve kapatıldığı tarih yazılır.
 
@@ -45,7 +45,7 @@ Bir eksik kapatıldığında tablodaki satır ~~üstü çizilir~~ ve kapatıldı
 2. ~~Genel yoklama turu~~ *(Oturum 2: sağlam 1, 7, 8; silik 6, 9, 11, 14)*
 3. ~~Timer sıfırdan → **E2, E4, E7**~~ *(Oturum 3: üçü de kapatıldı)*
 4. ~~**Temel elektronik (Konu 3)** + datasheet sınır tabloları~~ *(Oturum 4: E8 kapatıldı)*
-5. Durum makinesi, pointer (`&` / `*`) yazım pratiği; interrupt kritik bölge ipucusuz → **E3, E12**
+5. Durum makinesi, pointer (`&` / `*`) yazım pratiği; interrupt kritik bölge ipucusuz → **E3** *(E12: Oturum 6'da kapatıldı)*
 6. UART / I2C / SPI (Konu 13) → **E5**
 7. Karma deneme sınavı → `.sinavlar/sinav_04_genel_degerlendirme.md`
 8. Yeni konular (12 ADC, 15 RTOS, 16 Motor) lab ihtiyacına göre ayrı eğitmen oturumlarında → **E9–E11**

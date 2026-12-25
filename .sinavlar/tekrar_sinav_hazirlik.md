@@ -146,3 +146,21 @@ Bu doküman; 1–12. konuların genel sınav öncesi tekrar oturumlarını, öğ
 ### Aralıklı tekrar
 - E3: P2'de yerel kopya kalıbını gerçek kodda kendisi kurduktan sonra ipucusuz tekrar sorulacak.
 - E12: Debounce'u P2'de uyguladıktan sonra kapatılabilir.
+
+---
+
+## Oturum 6: ESP32 P3 Hazırlığı (Timer, PWM, Nefes Mantığı) ve E12
+**Tarih:** 2026-12-25
+
+| # | Konu | Öğrenci Cevabı | Değerlendirme |
+|---|---|---|---|
+| 1 | 80 MHz → 1 MHz bölme, bir adımın süresi, 10 ms için adım sayısı | "80'e bölünmeli, 1 µs, 10000 adım" | Üçü de ipucusuz doğru |
+| 2 | 10 bit duty: periyot adımı, %50, 256'nın oranı, 8 bite göre faydası | "1024, 512, %25, 1024 farklı seviye" | Doğru |
+| 3 | Nefes: 10 ms'de 5 artışla 0 → 1000 süresi; tutulacak değişkenler | "200 adım, 2 saniye, duty ve yön değişkeni" | Doğru |
+| 3b | Uçlarda yön değişimi | `duty >= 1000` → aşağı, `duty <= 0` → yukarı | Mantık doğru. `yon` çarpmaya girdiği için sayı (+1 / −1) olması gerektiği eklendi; `>=` ile `==` farkını eğitmen açıkladı |
+| 4 | Debounce ipucusuz (E12): sıçramanın sonucu, 50 ms'lik ISR koşulu | "Birden fazla kesme olur"; `if (simdi - son_basis >= 50000)` | Koşul ipucusuz doğru. Fazla olanın basış değil düşen kenar olduğu düzeltildi |
+| 4b | `if` gövdesi; `son_basis` güncellenmezse ne olur | `son_basis = simdi; bayrak = 1;`, "debounce çalışmaz" | Doğru. **E12 kapatıldı** |
+
+### Aralıklı tekrar
+- E3 hâlâ açık: paylaşılan sayaçta yerel kopya kalıbı ipucusuz sorulacak.
+- `>=` ile `==` farkı (adım hedefi atlarsa) yeni sayılarla sorulacak.
