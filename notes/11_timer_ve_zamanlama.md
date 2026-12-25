@@ -162,7 +162,13 @@ Timer donanımı, **`ARR` (Periyot Tavanı)** ve **`CCR` (Capture/Compare Regist
 
 ## 🔧 Uygulamada ([embedded-systems-lab](https://github.com/yigitardakidiman/embedded-systems-lab/blob/main/00_docs/proje_semasi_ve_132_proje_rehberi.md))
 
-- **ESP32 P3** `03_gptimer_ledc_breathe`: `gptimer` çözünürlük/alarm hesabı (PSC/ARR mantığı), LEDC duty, bloklamayan kod.
+- **ESP32 P3** [`03_gptimer_ledc_breathe`](https://github.com/yigitardakidiman/embedded-systems-lab/tree/main/01_ESP_WROOM_32/01_beginner/03_gptimer_ledc_breathe) ✅: `gptimer` çözünürlük/alarm hesabı (PSC/ARR mantığı), LEDC duty, bloklamayan kod.
 - **ESP32 P7** `07_ledc_servo_angle_control`: Servo için 50 Hz PWM ve duty hesabı.
 - **ESP32 P8** `08_hcsr04_distance_matrix_bar`: `esp_timer_get_time()` ile µs ölçüm ve sayaç farkı (taşma kuralı).
 - **STM32 P3** `03_tim_psc_arr_ccr_pwm`: Bu nottaki PSC/ARR/CCR formüllerinin birebir donanım karşılığı.
+
+### 🔬 Uygulamadan: ESP-IDF'te periyodik timer kesmesi (ESP32 P3, 2026-12-25)
+- **PSC/ARR yerine doğrudan değer:** `resolution_hz = 1000000` (PSC = 79 karşılığı) ve `alarm_count = 10000` (ARR = 9999 karşılığı) → 10 ms. ESP-IDF'te +1/−1 hesabı yoktur.
+- **Kurulum sırası:** `gptimer_new_timer` → `gptimer_register_event_callbacks` → `gptimer_set_alarm_action` → `gptimer_enable` → `gptimer_start`. Tekrarlaması için `auto_reload_on_alarm = true`.
+- **İki ayrı timer:** LEDC'nin timer'ı PWM dalgasını üretir, GPTimer "bir adım at" der. Birbirlerinden bağımsızdırlar.
+- **Uç kontrolünde `>=`:** Adım hedefi tam tutturmazsa (adım 7: 994 → 1001) `== 1000` hiç doğru olmaz ([P3](https://github.com/yigitardakidiman/embedded-systems-lab/tree/main/01_ESP_WROOM_32/01_beginner/03_gptimer_ledc_breathe)).

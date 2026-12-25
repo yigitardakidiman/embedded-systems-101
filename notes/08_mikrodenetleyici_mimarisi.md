@@ -117,7 +117,7 @@ flowchart LR
 ## 🔧 Uygulamada ([embedded-systems-lab](https://github.com/yigitardakidiman/embedded-systems-lab/blob/main/00_docs/proje_semasi_ve_132_proje_rehberi.md))
 
 - **ESP32 P1** [`01_gpio_blink_and_button`](https://github.com/yigitardakidiman/embedded-systems-lab/tree/main/01_ESP_WROOM_32/01_beginner/01_gpio_blink_and_button) ✅: GPIO giriş/çıkış ve pull modları.
-- **ESP32 P3** `03_gptimer_ledc_breathe`: Pinin LEDC çevre birimine devredilmesi (alternatif fonksiyon / GPIO matrix).
+- **ESP32 P3** [`03_gptimer_ledc_breathe`](https://github.com/yigitardakidiman/embedded-systems-lab/tree/main/01_ESP_WROOM_32/01_beginner/03_gptimer_ledc_breathe) ✅: Pinin LEDC çevre birimine devredilmesi (alternatif fonksiyon / GPIO matrix).
 - **STM32 P1** `01_bsrr_blink_user_button`: `MODER/BSRR` ile memory-mapped I/O.
 
 ### 🔬 Uygulamadan: ESP32 pinleri eşit değildir (ESP32 P1, 2026-12-19)
